@@ -60,21 +60,11 @@ permalink: /family-titles.html
                 <p class="current-title untitled">No title yet</p>
                 {%- endif %}
                 <div class="input-group">
-                    <label for="title1-{{ loop.index0 }}">Title suggestion 1</label>
+                    <label for="title-{{ loop.index0 }}">Your title suggestion</label>
                     <input type="text"
-                           id="title1-{{ loop.index0 }}"
-                           class="title-input title1"
-                           placeholder="Your first title idea..."
-                           maxlength="100"
-                           data-artwork="{{ artwork.filename }}">
-                    <span class="char-count"><span class="char-current">0</span>/100</span>
-                </div>
-                <div class="input-group">
-                    <label for="title2-{{ loop.index0 }}">Title suggestion 2 (optional)</label>
-                    <input type="text"
-                           id="title2-{{ loop.index0 }}"
-                           class="title-input title2"
-                           placeholder="Another idea..."
+                           id="title-{{ loop.index0 }}"
+                           class="title-input"
+                           placeholder="Enter a creative title..."
                            maxlength="100"
                            data-artwork="{{ artwork.filename }}">
                     <span class="char-count"><span class="char-current">0</span>/100</span>

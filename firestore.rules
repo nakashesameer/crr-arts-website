@@ -32,17 +32,16 @@ service cloud.firestore {
 
     // Validate a title suggestion document
     function isValidSuggestion(data) {
-      return data.keys().hasAll(['participantName', 'artworkFilename', 'suggestion1', 'timestamp', 'submissionId'])
+      return data.keys().hasAll(['participantName', 'artworkFilename', 'suggestion', 'timestamp', 'submissionId'])
           && data.participantName is string
           && data.participantName.trim().size() > 0
           && data.participantName.size() <= 100
           && data.artworkFilename is string
           && data.artworkFilename.size() > 0
           && data.artworkFilename.size() <= 50
-          && data.suggestion1 is string
-          && data.suggestion1.trim().size() > 0
-          && data.suggestion1.size() <= 100
-          && (data.suggestion2 == null || (data.suggestion2 is string && data.suggestion2.size() <= 100))
+          && data.suggestion is string
+          && data.suggestion.trim().size() > 0
+          && data.suggestion.size() <= 100
           && data.timestamp == request.time
           && data.submissionId is string
           && data.submissionId.size() > 0;
@@ -59,20 +58,18 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // Validate a vote document
+    // Validate a ranked choice vote document
     function isValidVote(data) {
-      return data.keys().hasAll(['voterId', 'artworkFilename', 'selectedTitle', 'originalSuggester', 'timestamp'])
+      return data.keys().hasAll(['voterId', 'artworkFilename', 'rankedChoices', 'timestamp'])
           && data.voterId is string
           && data.voterId.size() > 0
           && data.voterId.size() <= 100
           && data.artworkFilename is string
           && data.artworkFilename.size() > 0
           && data.artworkFilename.size() <= 50
-          && data.selectedTitle is string
-          && data.selectedTitle.trim().size() > 0
-          && data.selectedTitle.size() <= 100
-          && data.originalSuggester is string
-          && data.originalSuggester.size() <= 100
+          && data.rankedChoices is list
+          && data.rankedChoices.size() >= 1
+          && data.rankedChoices.size() <= 3
           && data.timestamp == request.time;
     }
 
@@ -96,7 +93,7 @@ service cloud.firestore {
           && data.suggestionsSubmittedAt == request.time
           && data.suggestionCount is int
           && data.suggestionCount >= 0
-          && data.suggestionCount <= 122;  // max 2 per artwork * 61
+          && data.suggestionCount <= 61;  // max 1 per artwork * 61
     }
 
     // Validate update to add votes timestamp

@@ -1508,46 +1508,65 @@ blockquote cite {
     padding: var(--spacing-md);
 }
 
-.voting-prompt {
+/* Voting Legend */
+.voting-legend {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-sm);
     font-size: 0.875rem;
-    color: var(--color-text-muted);
+    color: var(--color-text-light);
+}
+
+.voting-legend .legend-item {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+
+/* Ranked Choice Dropdowns */
+.rank-group {
     margin-bottom: var(--spacing-sm);
 }
 
-.options-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xs);
+.rank-group:last-child {
+    margin-bottom: 0;
 }
 
-.vote-option {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--spacing-xs);
+.rank-group label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.rank-group .points {
+    font-weight: 400;
+    color: var(--color-highlight);
+}
+
+.rank-select {
+    width: 100%;
     padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.875rem;
+    font-family: var(--font-sans);
     border: 1px solid var(--color-border);
     border-radius: 4px;
+    background-color: var(--color-white);
     cursor: pointer;
-    transition: background-color var(--transition), border-color var(--transition);
+    transition: border-color var(--transition);
 }
 
-.vote-option:hover {
-    background-color: #f9f9f9;
+.rank-select:focus {
+    outline: none;
+    border-color: var(--color-highlight);
 }
 
-.vote-option input[type="radio"] {
-    margin-top: 3px;
-    flex-shrink: 0;
-}
-
-.vote-option input[type="radio"]:checked + .vote-label {
-    color: var(--color-highlight);
-    font-weight: 500;
-}
-
-.vote-label {
-    font-size: 0.9375rem;
-    line-height: 1.4;
+.rank-select:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
 }
 
 /* Loading and Empty States */
@@ -1796,6 +1815,12 @@ blockquote cite {
 
 /* Competition Responsive */
 @media (max-width: 768px) {
+    .voting-legend {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-xs);
+    }
+
     .suggestion-grid,
     .voting-grid {
         grid-template-columns: 1fr;

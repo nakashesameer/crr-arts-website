@@ -1,6 +1,6 @@
 /**
  * Family Title Competition - Phase 3: Results
- * Compute winners, build leaderboard, show confetti
+ * Compute winners using ranked choice points, build leaderboard
  */
 
 // Firebase configuration
@@ -72,50 +72,81 @@ async function loadResults() {
         const suggestionTimestamps = {};
         suggestionsSnapshot.forEach(doc => {
             const data = doc.data();
-            const key1 = `${data.artworkFilename}|${data.suggestion1}`;
-            suggestionTimestamps[key1] = data.timestamp;
-            if (data.suggestion2) {
-                const key2 = `${data.artworkFilename}|${data.suggestion2}`;
-                suggestionTimestamps[key2] = data.timestamp;
+            const title = data.suggestion || data.suggestion1;
+            if (title) {
+                const key = `${data.artworkFilename}|${title}`;
+                suggestionTimestamps[key] = data.timestamp;
             }
         });
 
-        // Count votes per artwork per title
-        const votesByArtwork = {};
+        // Calculate points per artwork per title
+        const pointsByArtwork = {};
         const uniqueVoters = new Set();
+        let totalVotesCast = 0;
 
         votesSnapshot.forEach(doc => {
             const data = doc.data();
             const filename = data.artworkFilename;
-            const title = data.selectedTitle;
-            const suggester = data.originalSuggester;
 
             uniqueVoters.add(data.voterId);
 
-            if (!votesByArtwork[filename]) {
-                votesByArtwork[filename] = {};
+            if (!pointsByArtwork[filename]) {
+                pointsByArtwork[filename] = {};
             }
 
-            if (!votesByArtwork[filename][title]) {
-                votesByArtwork[filename][title] = {
-                    count: 0,
-                    suggester,
-                    timestamp: suggestionTimestamps[`${filename}|${title}`]
-                };
-            }
+            // Handle new ranked choice format
+            if (data.rankedChoices && Array.isArray(data.rankedChoices)) {
+                data.rankedChoices.forEach(choice => {
+                    const title = choice.title;
+                    const points = choice.points || 0;
+                    const suggester = choice.suggester;
 
-            votesByArtwork[filename][title].count++;
+                    if (!pointsByArtwork[filename][title]) {
+                        pointsByArtwork[filename][title] = {
+                            points: 0,
+                            voteCount: 0,
+                            suggester,
+                            timestamp: suggestionTimestamps[`${filename}|${title}`]
+                        };
+                    }
+
+                    pointsByArtwork[filename][title].points += points;
+                    pointsByArtwork[filename][title].voteCount++;
+                    totalVotesCast++;
+                });
+            }
+            // Handle old single-vote format for backwards compatibility
+            else if (data.selectedTitle) {
+                const title = data.selectedTitle;
+                const suggester = data.originalSuggester;
+
+                if (!pointsByArtwork[filename][title]) {
+                    pointsByArtwork[filename][title] = {
+                        points: 0,
+                        voteCount: 0,
+                        suggester,
+                        timestamp: suggestionTimestamps[`${filename}|${title}`]
+                    };
+                }
+
+                pointsByArtwork[filename][title].points += 3; // Treat as first choice
+                pointsByArtwork[filename][title].voteCount++;
+                totalVotesCast++;
+            }
         });
 
         // Determine winners and build leaderboard
         const winners = {};
         const leaderboardScores = {};
 
-        Object.entries(votesByArtwork).forEach(([filename, titles]) => {
-            // Sort by vote count (desc), then by timestamp (asc - earlier wins)
+        Object.entries(pointsByArtwork).forEach(([filename, titles]) => {
+            // Sort by points (desc), then by vote count (desc), then by timestamp (asc)
             const sorted = Object.entries(titles).sort((a, b) => {
-                if (b[1].count !== a[1].count) {
-                    return b[1].count - a[1].count;
+                if (b[1].points !== a[1].points) {
+                    return b[1].points - a[1].points;
+                }
+                if (b[1].voteCount !== a[1].voteCount) {
+                    return b[1].voteCount - a[1].voteCount;
                 }
                 // Tie-breaker: earlier submission wins
                 const timeA = a[1].timestamp?.toMillis?.() || 0;
@@ -130,31 +161,39 @@ async function loadResults() {
                 winners[filename] = {
                     title: winningTitle,
                     suggester: winnerData.suggester,
-                    votes: winnerData.count
+                    points: winnerData.points,
+                    voteCount: winnerData.voteCount
                 };
 
-                // Add to leaderboard
+                // Add to leaderboard (count winning titles per suggester)
                 const suggester = winnerData.suggester;
                 if (!leaderboardScores[suggester]) {
-                    leaderboardScores[suggester] = 0;
+                    leaderboardScores[suggester] = { wins: 0, totalPoints: 0 };
                 }
-                leaderboardScores[suggester]++;
+                leaderboardScores[suggester].wins++;
+                leaderboardScores[suggester].totalPoints += winnerData.points;
             }
         });
 
-        // Sort leaderboard
+        // Sort leaderboard by wins, then by total points
         const leaderboard = Object.entries(leaderboardScores)
-            .sort((a, b) => b[1] - a[1])
-            .map(([name, wins], index) => ({
+            .sort((a, b) => {
+                if (b[1].wins !== a[1].wins) {
+                    return b[1].wins - a[1].wins;
+                }
+                return b[1].totalPoints - a[1].totalPoints;
+            })
+            .map(([name, data], index) => ({
                 rank: index + 1,
                 name,
-                wins
+                wins: data.wins,
+                totalPoints: data.totalPoints
             }));
 
         // Update stats
         document.getElementById('stat-titles').textContent = suggestionsSnapshot.size;
         document.getElementById('stat-voters').textContent = uniqueVoters.size;
-        document.getElementById('stat-votes').textContent = votesSnapshot.size;
+        document.getElementById('stat-votes').textContent = totalVotesCast;
 
         // Build UI
         buildLeaderboard(leaderboard);
@@ -196,7 +235,7 @@ function buildLeaderboard(leaderboard) {
         <div class="leaderboard-entry ${index < 3 ? podiumClasses[index] : ''}">
             <span class="rank">${getRankEmoji(entry.rank)}</span>
             <span class="name">${escapeHtml(entry.name)}</span>
-            <span class="wins">${entry.wins} winning title${entry.wins !== 1 ? 's' : ''}</span>
+            <span class="wins">${entry.wins} win${entry.wins !== 1 ? 's' : ''} (${entry.totalPoints} pts)</span>
         </div>
     `).join('');
 
@@ -206,7 +245,7 @@ function buildLeaderboard(leaderboard) {
         <div class="winner-card">
             <h3>Congratulations!</h3>
             <p class="winner-name">${escapeHtml(winner.name)}</p>
-            <p class="winner-achievement">with ${winner.wins} winning title${winner.wins !== 1 ? 's' : ''}!</p>
+            <p class="winner-achievement">${winner.wins} winning title${winner.wins !== 1 ? 's' : ''} with ${winner.totalPoints} total points!</p>
         </div>
     `;
 }
@@ -231,7 +270,7 @@ function buildWinnersGrid(winners) {
                 <div class="winner-info">
                     <p class="winning-title">"${escapeHtml(winner.title)}"</p>
                     <p class="winning-suggester">by ${escapeHtml(winner.suggester)}</p>
-                    <p class="winning-votes">${winner.votes} vote${winner.votes !== 1 ? 's' : ''}</p>
+                    <p class="winning-votes">${winner.points} points (${winner.voteCount} vote${winner.voteCount !== 1 ? 's' : ''})</p>
                 </div>
             </div>
         `;

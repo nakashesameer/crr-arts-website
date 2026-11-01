@@ -1,6 +1,6 @@
 /**
- * Family Title Competition - Phase 2: Voting
- * Load suggestions from Firebase, handle voting
+ * Family Title Competition - Phase 2: Ranked Choice Voting
+ * Load suggestions from Firebase, handle ranked voting with 3 choices
  */
 
 // Firebase configuration
@@ -20,6 +20,9 @@ const EMULATOR_PORT = 8080;
 
 const VOTES_STORAGE_KEY = 'familyTitles_votes';
 const SUBMITTED_KEY = 'familyTitles_submitted';
+
+// Points for each rank
+const RANK_POINTS = { 1: 3, 2: 2, 3: 1 };
 
 let db = null;
 let artworkSuggestions = {};
@@ -84,12 +87,32 @@ function saveVotesToLocalStorage() {
 
     document.querySelectorAll('.voting-card').forEach(card => {
         const filename = card.dataset.filename;
-        const selected = card.querySelector('input[type="radio"]:checked');
-        if (selected) {
-            votes[filename] = {
-                selectedTitle: selected.dataset.title,
-                originalSuggester: selected.dataset.suggester
+        const rank1 = card.querySelector('.rank-select[data-rank="1"]');
+        const rank2 = card.querySelector('.rank-select[data-rank="2"]');
+        const rank3 = card.querySelector('.rank-select[data-rank="3"]');
+
+        const choices = {};
+        if (rank1 && rank1.value) {
+            choices.rank1 = {
+                title: rank1.value,
+                suggester: rank1.options[rank1.selectedIndex].dataset.suggester
             };
+        }
+        if (rank2 && rank2.value) {
+            choices.rank2 = {
+                title: rank2.value,
+                suggester: rank2.options[rank2.selectedIndex].dataset.suggester
+            };
+        }
+        if (rank3 && rank3.value) {
+            choices.rank3 = {
+                title: rank3.value,
+                suggester: rank3.options[rank3.selectedIndex].dataset.suggester
+            };
+        }
+
+        if (Object.keys(choices).length > 0) {
+            votes[filename] = choices;
         }
     });
 
@@ -159,19 +182,11 @@ async function loadSuggestions() {
                 artworkSuggestions[filename] = [];
             }
 
-            // Add suggestion1
-            if (data.suggestion1) {
+            // Support both old and new format
+            const title = data.suggestion || data.suggestion1;
+            if (title) {
                 artworkSuggestions[filename].push({
-                    title: data.suggestion1,
-                    suggester: data.participantName,
-                    timestamp: data.timestamp
-                });
-            }
-
-            // Add suggestion2 if present
-            if (data.suggestion2) {
-                artworkSuggestions[filename].push({
-                    title: data.suggestion2,
+                    title: title,
                     suggester: data.participantName,
                     timestamp: data.timestamp
                 });
@@ -203,7 +218,7 @@ async function loadSuggestions() {
         loadingState.style.display = 'none';
         votingGrid.style.display = 'grid';
         progressSection.style.display = 'block';
-        submitSection.style.display = 'block';
+        submitSection.style.display = 'flex';
 
         updateProgress();
 
@@ -214,7 +229,7 @@ async function loadSuggestions() {
 }
 
 /**
- * Build voting UI from suggestions
+ * Build voting UI with ranked dropdowns
  */
 function buildVotingUI() {
     const grid = document.getElementById('voting-grid');
@@ -233,38 +248,59 @@ function buildVotingUI() {
         card.className = 'voting-card';
         card.dataset.filename = filename;
 
-        // Image
-        const imageNum = filename.replace('artwork-', '').replace('.jpg', '');
         const imagePath = `/images/${filename}`;
 
-        let optionsHtml = suggestions.map((suggestion, i) => `
-            <label class="vote-option">
-                <input type="radio"
-                       name="vote-${index}"
-                       data-filename="${filename}"
-                       data-title="${escapeAttr(suggestion.title)}"
-                       data-suggester="${escapeAttr(suggestion.suggester)}">
-                <span class="vote-label">${escapeHtml(suggestion.title)}</span>
-            </label>
-        `).join('');
+        // Build dropdown options
+        const buildOptions = (excludeValues = []) => {
+            let options = '<option value="">-- Select --</option>';
+            suggestions.forEach(s => {
+                if (!excludeValues.includes(s.title)) {
+                    options += `<option value="${escapeAttr(s.title)}" data-suggester="${escapeAttr(s.suggester)}">${escapeHtml(s.title)}</option>`;
+                }
+            });
+            return options;
+        };
+
+        // Only show dropdowns if there are enough suggestions
+        const showRank2 = suggestions.length >= 2;
+        const showRank3 = suggestions.length >= 3;
 
         card.innerHTML = `
             <div class="voting-image">
-                <img src="${imagePath}" alt="Artwork ${imageNum}" loading="lazy">
+                <img src="${imagePath}" alt="Artwork" loading="lazy">
             </div>
             <div class="voting-options">
-                <p class="voting-prompt">Choose the best title:</p>
-                <div class="options-list">
-                    ${optionsHtml}
+                <div class="rank-group">
+                    <label>1st Choice <span class="points">(3 pts)</span></label>
+                    <select class="rank-select" data-rank="1" data-filename="${filename}">
+                        ${buildOptions()}
+                    </select>
                 </div>
+                ${showRank2 ? `
+                <div class="rank-group">
+                    <label>2nd Choice <span class="points">(2 pts)</span></label>
+                    <select class="rank-select" data-rank="2" data-filename="${filename}">
+                        ${buildOptions()}
+                    </select>
+                </div>
+                ` : ''}
+                ${showRank3 ? `
+                <div class="rank-group">
+                    <label>3rd Choice <span class="points">(1 pt)</span></label>
+                    <select class="rank-select" data-rank="3" data-filename="${filename}">
+                        ${buildOptions()}
+                    </select>
+                </div>
+                ` : ''}
             </div>
         `;
 
-        // Add change listener
-        card.querySelectorAll('input[type="radio"]').forEach(radio => {
-            radio.addEventListener('change', () => {
+        // Add change listeners to update dependent dropdowns
+        const selects = card.querySelectorAll('.rank-select');
+        selects.forEach(select => {
+            select.addEventListener('change', () => {
+                updateDependentDropdowns(card);
                 debouncedSaveVotes();
-                card.classList.add('voted');
             });
         });
 
@@ -273,16 +309,87 @@ function buildVotingUI() {
 }
 
 /**
+ * Update dependent dropdowns when a selection is made
+ */
+function updateDependentDropdowns(card) {
+    const filename = card.dataset.filename;
+    const suggestions = artworkSuggestions[filename];
+
+    const rank1 = card.querySelector('.rank-select[data-rank="1"]');
+    const rank2 = card.querySelector('.rank-select[data-rank="2"]');
+    const rank3 = card.querySelector('.rank-select[data-rank="3"]');
+
+    const rank1Value = rank1 ? rank1.value : '';
+    const rank2Value = rank2 ? rank2.value : '';
+
+    // Update rank 2 options (exclude rank 1 selection)
+    if (rank2) {
+        const currentRank2 = rank2.value;
+        rank2.innerHTML = '<option value="">-- Select --</option>';
+        suggestions.forEach(s => {
+            if (s.title !== rank1Value) {
+                const selected = s.title === currentRank2 ? ' selected' : '';
+                rank2.innerHTML += `<option value="${escapeAttr(s.title)}" data-suggester="${escapeAttr(s.suggester)}"${selected}>${escapeHtml(s.title)}</option>`;
+            }
+        });
+        // Clear if current selection was excluded
+        if (rank1Value === currentRank2) {
+            rank2.value = '';
+        }
+    }
+
+    // Update rank 3 options (exclude rank 1 and rank 2 selections)
+    if (rank3) {
+        const currentRank3 = rank3.value;
+        const excludeValues = [rank1Value, rank2 ? rank2.value : ''].filter(v => v);
+        rank3.innerHTML = '<option value="">-- Select --</option>';
+        suggestions.forEach(s => {
+            if (!excludeValues.includes(s.title)) {
+                const selected = s.title === currentRank3 ? ' selected' : '';
+                rank3.innerHTML += `<option value="${escapeAttr(s.title)}" data-suggester="${escapeAttr(s.suggester)}"${selected}>${escapeHtml(s.title)}</option>`;
+            }
+        });
+        // Clear if current selection was excluded
+        if (excludeValues.includes(currentRank3)) {
+            rank3.value = '';
+        }
+    }
+
+    // Update card styling
+    if (rank1Value) {
+        card.classList.add('voted');
+    } else {
+        card.classList.remove('voted');
+    }
+}
+
+/**
  * Restore saved votes to form
  */
 function restoreVotes(votes) {
-    Object.entries(votes).forEach(([filename, vote]) => {
+    Object.entries(votes).forEach(([filename, choices]) => {
         const card = document.querySelector(`.voting-card[data-filename="${filename}"]`);
-        if (card) {
-            const radio = card.querySelector(`input[data-title="${escapeAttr(vote.selectedTitle)}"]`);
-            if (radio) {
-                radio.checked = true;
-                card.classList.add('voted');
+        if (!card) return;
+
+        // Restore in order: rank1, then rank2, then rank3
+        if (choices.rank1) {
+            const rank1 = card.querySelector('.rank-select[data-rank="1"]');
+            if (rank1) {
+                rank1.value = choices.rank1.title;
+                updateDependentDropdowns(card);
+            }
+        }
+        if (choices.rank2) {
+            const rank2 = card.querySelector('.rank-select[data-rank="2"]');
+            if (rank2) {
+                rank2.value = choices.rank2.title;
+                updateDependentDropdowns(card);
+            }
+        }
+        if (choices.rank3) {
+            const rank3 = card.querySelector('.rank-select[data-rank="3"]');
+            if (rank3) {
+                rank3.value = choices.rank3.title;
             }
         }
     });
@@ -296,7 +403,8 @@ function updateProgress() {
     let votedCount = 0;
 
     cards.forEach(card => {
-        if (card.querySelector('input[type="radio"]:checked')) {
+        const rank1 = card.querySelector('.rank-select[data-rank="1"]');
+        if (rank1 && rank1.value) {
             votedCount++;
         }
     });
@@ -308,7 +416,19 @@ function updateProgress() {
     document.getElementById('progress-fill').style.width = `${percentage}%`;
 
     // Enable submit if at least one vote
-    document.getElementById('submit-votes').disabled = votedCount === 0;
+    const submitBtn = document.getElementById('submit-votes');
+    submitBtn.disabled = votedCount === 0;
+
+    // Update button text
+    if (votedCount > 0) {
+        if (votedCount === total) {
+            submitBtn.textContent = `Submit All ${total} Votes`;
+        } else {
+            submitBtn.textContent = `Submit ${votedCount} of ${total} Votes`;
+        }
+    } else {
+        submitBtn.textContent = 'Submit Votes';
+    }
 }
 
 /**
@@ -329,14 +449,43 @@ async function submitVotes() {
 
         document.querySelectorAll('.voting-card').forEach(card => {
             const filename = card.dataset.filename;
-            const selected = card.querySelector('input[type="radio"]:checked');
+            const rank1 = card.querySelector('.rank-select[data-rank="1"]');
+            const rank2 = card.querySelector('.rank-select[data-rank="2"]');
+            const rank3 = card.querySelector('.rank-select[data-rank="3"]');
 
-            if (selected) {
+            // Build ranked choices array
+            const rankedChoices = [];
+
+            if (rank1 && rank1.value) {
+                rankedChoices.push({
+                    rank: 1,
+                    points: RANK_POINTS[1],
+                    title: rank1.value,
+                    suggester: rank1.options[rank1.selectedIndex].dataset.suggester
+                });
+            }
+            if (rank2 && rank2.value) {
+                rankedChoices.push({
+                    rank: 2,
+                    points: RANK_POINTS[2],
+                    title: rank2.value,
+                    suggester: rank2.options[rank2.selectedIndex].dataset.suggester
+                });
+            }
+            if (rank3 && rank3.value) {
+                rankedChoices.push({
+                    rank: 3,
+                    points: RANK_POINTS[3],
+                    title: rank3.value,
+                    suggester: rank3.options[rank3.selectedIndex].dataset.suggester
+                });
+            }
+
+            if (rankedChoices.length > 0) {
                 votes.push({
                     voterId,
                     artworkFilename: filename,
-                    selectedTitle: selected.dataset.title,
-                    originalSuggester: selected.dataset.suggester,
+                    rankedChoices,
                     timestamp: firebase.firestore.FieldValue.serverTimestamp()
                 });
             }
@@ -345,7 +494,7 @@ async function submitVotes() {
         if (votes.length === 0) {
             showFeedback('Please vote for at least one painting.', 'error');
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Submit My Votes';
+            submitBtn.textContent = 'Submit Votes';
             return;
         }
 
@@ -375,21 +524,21 @@ async function submitVotes() {
         document.getElementById('submit-section').innerHTML = `
             <div class="success-message">
                 <h3>Thank you for voting!</h3>
-                <p>You voted on ${votes.length} paintings. Check out the results!</p>
+                <p>You ranked titles for ${votes.length} paintings. Check out the results!</p>
                 <a href="/title-winners.html" class="btn btn-primary">See Winners</a>
             </div>
         `;
 
         // Disable all inputs
-        document.querySelectorAll('.voting-card input').forEach(input => {
-            input.disabled = true;
+        document.querySelectorAll('.voting-card select').forEach(select => {
+            select.disabled = true;
         });
 
     } catch (error) {
         console.error('Error submitting votes:', error);
         showFeedback('Failed to submit votes. Please try again.', 'error');
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit My Votes';
+        updateProgress();
     }
 }
 
@@ -415,7 +564,7 @@ function escapeHtml(text) {
  * Escape attribute value
  */
 function escapeAttr(text) {
-    return text.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    return String(text).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 /**

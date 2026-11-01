@@ -72,14 +72,10 @@ function saveToLocalStorage() {
 
     document.querySelectorAll('.suggestion-card').forEach(card => {
         const filename = card.dataset.filename;
-        const title1 = card.querySelector('.title1').value.trim();
-        const title2 = card.querySelector('.title2').value.trim();
+        const title = card.querySelector('.title-input').value.trim();
 
-        if (title1 || title2) {
-            artworks[filename] = {
-                suggestion1: title1,
-                suggestion2: title2
-            };
+        if (title) {
+            artworks[filename] = { suggestion: title };
         }
     });
 
@@ -114,19 +110,12 @@ function restoreFromLocalStorage(data) {
     }
 
     if (data.artworks) {
-        Object.entries(data.artworks).forEach(([filename, suggestions]) => {
+        Object.entries(data.artworks).forEach(([filename, data]) => {
             const card = document.querySelector(`.suggestion-card[data-filename="${filename}"]`);
-            if (card) {
-                if (suggestions.suggestion1) {
-                    const input1 = card.querySelector('.title1');
-                    input1.value = suggestions.suggestion1;
-                    updateCharCount(input1);
-                }
-                if (suggestions.suggestion2) {
-                    const input2 = card.querySelector('.title2');
-                    input2.value = suggestions.suggestion2;
-                    updateCharCount(input2);
-                }
+            if (card && data.suggestion) {
+                const input = card.querySelector('.title-input');
+                input.value = data.suggestion;
+                updateCharCount(input);
             }
         });
     }
@@ -155,8 +144,8 @@ function updateProgress() {
     let count = 0;
 
     cards.forEach(card => {
-        const title1 = card.querySelector('.title1').value.trim();
-        if (title1) count++;
+        const title = card.querySelector('.title-input').value.trim();
+        if (title) count++;
     });
 
     const total = cards.length;
@@ -251,15 +240,13 @@ async function submitSuggestions() {
 
         document.querySelectorAll('.suggestion-card').forEach(card => {
             const filename = card.dataset.filename;
-            const title1 = card.querySelector('.title1').value.trim();
-            const title2 = card.querySelector('.title2').value.trim();
+            const title = card.querySelector('.title-input').value.trim();
 
-            if (title1) {
+            if (title) {
                 suggestions.push({
                     participantName,
                     artworkFilename: filename,
-                    suggestion1: title1,
-                    suggestion2: title2 || null,
+                    suggestion: title,
                     timestamp: firebase.firestore.FieldValue.serverTimestamp(),
                     submissionId
                 });
