@@ -1,0 +1,97 @@
+---
+layout: layouts/base.njk
+title: Name the Paintings
+description: Help us find the perfect titles for these paintings
+noindex: true
+comments: true
+permalink: /family-titles.html
+---
+
+<section class="competition-section">
+    <div class="competition-header">
+        <h1 class="page-title">Name the Paintings</h1>
+        <p class="competition-intro">
+            Help us find creative titles for these beautiful paintings! Suggest up to 2 titles for each artwork.
+            Your suggestions will be voted on by the family, and the winning titles will be displayed in the gallery.
+        </p>
+    </div>
+
+    <!-- Name Input -->
+    <div class="participant-name-section">
+        <label for="participant-name">Your Name</label>
+        <input type="text" id="participant-name" placeholder="Enter your name" maxlength="100" required>
+        <p class="name-note">This name will be shown on the leaderboard if your titles win!</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="competition-progress" id="progress-section">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-text"><span id="progress-count">0</span> of {{ artworks.artworks | length }} paintings have suggestions</p>
+    </div>
+
+    <!-- Restore Session Banner -->
+    <div class="restore-banner" id="restore-banner" style="display: none;">
+        <p>Welcome back! You have saved suggestions from a previous session.</p>
+        <div class="restore-actions">
+            <button type="button" class="btn btn-primary" id="restore-yes">Continue where I left off</button>
+            <button type="button" class="btn btn-secondary" id="restore-no">Start fresh</button>
+        </div>
+    </div>
+
+    <!-- Already Submitted Banner -->
+    <div class="submitted-banner" id="submitted-banner" style="display: none;">
+        <p>You have already submitted your suggestions. Thank you for participating!</p>
+        <a href="/family-vote.html" class="btn btn-primary">Go to Voting</a>
+    </div>
+
+    <!-- Paintings Grid -->
+    <div class="suggestion-grid" id="suggestion-grid">
+        {%- for artwork in artworks.artworks %}
+        <div class="suggestion-card" data-filename="{{ artwork.filename }}">
+            <div class="suggestion-image {{ artwork.orientation }}">
+                {% image artwork.filename, artwork.title or "Untitled", "(max-width: 400px) 100vw, 280px" %}
+            </div>
+            <div class="suggestion-inputs">
+                {%- if artwork.title %}
+                <p class="current-title">Current: {{ artwork.title }}</p>
+                {%- else %}
+                <p class="current-title untitled">No title yet</p>
+                {%- endif %}
+                <div class="input-group">
+                    <label for="title1-{{ loop.index0 }}">Title suggestion 1</label>
+                    <input type="text"
+                           id="title1-{{ loop.index0 }}"
+                           class="title-input title1"
+                           placeholder="Your first title idea..."
+                           maxlength="100"
+                           data-artwork="{{ artwork.filename }}">
+                    <span class="char-count"><span class="char-current">0</span>/100</span>
+                </div>
+                <div class="input-group">
+                    <label for="title2-{{ loop.index0 }}">Title suggestion 2 (optional)</label>
+                    <input type="text"
+                           id="title2-{{ loop.index0 }}"
+                           class="title-input title2"
+                           placeholder="Another idea..."
+                           maxlength="100"
+                           data-artwork="{{ artwork.filename }}">
+                    <span class="char-count"><span class="char-current">0</span>/100</span>
+                </div>
+            </div>
+        </div>
+        {%- endfor %}
+    </div>
+
+    <!-- Submit Section -->
+    <div class="submit-section" id="submit-section">
+        <p class="submit-note">Your suggestions are auto-saved as you type. When you're ready, submit to lock in your entries.</p>
+        <button type="button" class="btn btn-primary btn-large" id="submit-suggestions" disabled>
+            Submit All Suggestions
+        </button>
+        <p class="form-feedback" id="submit-feedback"></p>
+    </div>
+</section>
+
+<script src="/js/family-titles.js"></script>

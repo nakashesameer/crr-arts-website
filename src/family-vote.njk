@@ -1,0 +1,60 @@
+---
+layout: layouts/base.njk
+title: Vote for Titles
+description: Vote for your favorite title suggestions
+noindex: true
+comments: true
+permalink: /family-vote.html
+---
+
+<section class="competition-section">
+    <div class="competition-header">
+        <h1 class="page-title">Vote for Your Favorites</h1>
+        <p class="competition-intro">
+            Choose the best title for each painting! Your votes are anonymous.
+            The titles with the most votes will become the official names.
+        </p>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" id="loading-state">
+        <p>Loading suggestions...</p>
+    </div>
+
+    <!-- No Suggestions State -->
+    <div class="empty-state" id="empty-state" style="display: none;">
+        <h3>No suggestions yet!</h3>
+        <p>Be the first to suggest titles for these paintings.</p>
+        <a href="/family-titles.html" class="btn btn-primary">Suggest Titles</a>
+    </div>
+
+    <!-- Already Voted Banner -->
+    <div class="submitted-banner" id="submitted-banner" style="display: none;">
+        <p>You have already submitted your votes. Thank you for participating!</p>
+        <a href="/title-winners.html" class="btn btn-primary">See Results</a>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="competition-progress" id="progress-section" style="display: none;">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-text"><span id="progress-count">0</span> of <span id="total-count">0</span> paintings voted</p>
+    </div>
+
+    <!-- Voting Grid -->
+    <div class="voting-grid" id="voting-grid" style="display: none;">
+        <!-- Populated by JavaScript -->
+    </div>
+
+    <!-- Submit Section -->
+    <div class="submit-section" id="submit-section" style="display: none;">
+        <p class="submit-note">Your votes are auto-saved as you select. When you're done, submit to make them count!</p>
+        <button type="button" class="btn btn-primary btn-large" id="submit-votes" disabled>
+            Submit My Votes
+        </button>
+        <p class="form-feedback" id="submit-feedback"></p>
+    </div>
+</section>
+
+<script src="/js/family-vote.js"></script>

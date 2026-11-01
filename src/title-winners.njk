@@ -1,0 +1,81 @@
+---
+layout: layouts/base.njk
+title: Winning Titles
+description: The winning titles chosen by the family
+noindex: true
+comments: true
+permalink: /title-winners.html
+---
+
+<section class="competition-section results-section">
+    <div class="competition-header">
+        <h1 class="page-title">The Winning Titles</h1>
+        <p class="competition-intro">
+            Congratulations to everyone who participated! Here are the winning titles chosen by the family.
+        </p>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" id="loading-state">
+        <p>Loading results...</p>
+    </div>
+
+    <!-- No Results State -->
+    <div class="empty-state" id="empty-state" style="display: none;">
+        <h3>No votes yet!</h3>
+        <p>The voting hasn't started or no votes have been cast yet.</p>
+        <a href="/family-vote.html" class="btn btn-primary">Go Vote</a>
+    </div>
+
+    <!-- Leaderboard Section -->
+    <div class="leaderboard-section" id="leaderboard-section" style="display: none;">
+        <h2 class="section-title">Leaderboard</h2>
+        <p class="section-intro">The participants whose titles received the most votes:</p>
+
+        <div class="leaderboard" id="leaderboard">
+            <!-- Populated by JavaScript -->
+        </div>
+
+        <div class="prize-announcement" id="prize-announcement">
+            <!-- Winner announcement here -->
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section" id="stats-section" style="display: none;">
+        <div class="stat-item">
+            <span class="stat-number" id="stat-titles">0</span>
+            <span class="stat-label">Titles Submitted</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" id="stat-voters">0</span>
+            <span class="stat-label">People Voted</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" id="stat-votes">0</span>
+            <span class="stat-label">Total Votes</span>
+        </div>
+    </div>
+
+    <!-- Winners Grid -->
+    <div class="winners-section" id="winners-section" style="display: none;">
+        <h2 class="section-title">All Winning Titles</h2>
+        <div class="winners-grid" id="winners-grid">
+            <!-- Populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Participation Links -->
+    <div class="participation-links" id="participation-links" style="display: none;">
+        <p>Want to participate?</p>
+        <div class="link-buttons">
+            <a href="/family-titles.html" class="btn btn-secondary">Suggest Titles</a>
+            <a href="/family-vote.html" class="btn btn-secondary">Vote on Titles</a>
+        </div>
+    </div>
+</section>
+
+<!-- Confetti container -->
+<div class="confetti-container" id="confetti-container"></div>
+
+<script src="/js/title-winners.js"></script>

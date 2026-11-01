@@ -26,6 +26,103 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // =========================================================================
+    // Family Title Competition
+    // =========================================================================
+
+    // Validate a title suggestion document
+    function isValidSuggestion(data) {
+      return data.keys().hasAll(['participantName', 'artworkFilename', 'suggestion1', 'timestamp', 'submissionId'])
+          && data.participantName is string
+          && data.participantName.trim().size() > 0
+          && data.participantName.size() <= 100
+          && data.artworkFilename is string
+          && data.artworkFilename.size() > 0
+          && data.artworkFilename.size() <= 50
+          && data.suggestion1 is string
+          && data.suggestion1.trim().size() > 0
+          && data.suggestion1.size() <= 100
+          && (data.suggestion2 == null || (data.suggestion2 is string && data.suggestion2.size() <= 100))
+          && data.timestamp == request.time
+          && data.submissionId is string
+          && data.submissionId.size() > 0;
+    }
+
+    match /titleSuggestions/{suggestionId} {
+      // Anyone can read suggestions (needed for voting)
+      allow read: if true;
+
+      // Anyone can create a well-formed suggestion
+      allow create: if isValidSuggestion(request.resource.data);
+
+      // No updates or deletes
+      allow update, delete: if false;
+    }
+
+    // Validate a vote document
+    function isValidVote(data) {
+      return data.keys().hasAll(['voterId', 'artworkFilename', 'selectedTitle', 'originalSuggester', 'timestamp'])
+          && data.voterId is string
+          && data.voterId.size() > 0
+          && data.voterId.size() <= 100
+          && data.artworkFilename is string
+          && data.artworkFilename.size() > 0
+          && data.artworkFilename.size() <= 50
+          && data.selectedTitle is string
+          && data.selectedTitle.trim().size() > 0
+          && data.selectedTitle.size() <= 100
+          && data.originalSuggester is string
+          && data.originalSuggester.size() <= 100
+          && data.timestamp == request.time;
+    }
+
+    match /titleVotes/{voteId} {
+      // Anyone can read votes (needed for results)
+      allow read: if true;
+
+      // Anyone can create a well-formed vote
+      allow create: if isValidVote(request.resource.data);
+
+      // No updates or deletes
+      allow update, delete: if false;
+    }
+
+    // Validate a participant document
+    function isValidParticipant(data) {
+      return data.keys().hasAll(['name', 'suggestionsSubmittedAt', 'suggestionCount'])
+          && data.name is string
+          && data.name.trim().size() > 0
+          && data.name.size() <= 100
+          && data.suggestionsSubmittedAt == request.time
+          && data.suggestionCount is int
+          && data.suggestionCount >= 0
+          && data.suggestionCount <= 122;  // max 2 per artwork * 61
+    }
+
+    // Validate update to add votes timestamp
+    function isValidParticipantVoteUpdate(data) {
+      return request.resource.data.keys().hasAll(['name', 'suggestionsSubmittedAt', 'suggestionCount', 'votesSubmittedAt'])
+          && request.resource.data.votesSubmittedAt == request.time
+          // Ensure other fields remain unchanged
+          && request.resource.data.name == resource.data.name
+          && request.resource.data.suggestionsSubmittedAt == resource.data.suggestionsSubmittedAt
+          && request.resource.data.suggestionCount == resource.data.suggestionCount;
+    }
+
+    match /competitionParticipants/{participantId} {
+      // Anyone can read participants
+      allow read: if true;
+
+      // Anyone can create a well-formed participant
+      allow create: if isValidParticipant(request.resource.data);
+
+      // Allow updating only to add votesSubmittedAt
+      allow update: if isValidParticipantVoteUpdate(request.resource.data);
+
+      // No deletes
+      allow delete: if false;
+    }
+
     // Everything else is closed
     match /{document=**} {
       allow read, write: if false;
