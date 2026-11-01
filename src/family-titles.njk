@@ -54,11 +54,6 @@ permalink: /family-titles.html
                 {% image artwork.filename, artwork.title or "Untitled", "(max-width: 400px) 100vw, 280px" %}
             </div>
             <div class="suggestion-inputs">
-                {%- if artwork.title %}
-                <p class="current-title">Current: {{ artwork.title }}</p>
-                {%- else %}
-                <p class="current-title untitled">No title yet</p>
-                {%- endif %}
                 <div class="input-group">
                     <label for="title-{{ loop.index0 }}">Your title suggestion</label>
                     <input type="text"
