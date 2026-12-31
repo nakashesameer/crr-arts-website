@@ -647,6 +647,38 @@
       "year": "",
       "orientation": "landscape",
       "category": "nature"
+    },
+    {
+      "filename": "artwork-86.jpg",
+      "title": "Self-portrait",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "family"
+    },
+    {
+      "filename": "artwork-87.jpg",
+      "title": "Portrait of the artist's wife",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "family"
+    },
+    {
+      "filename": "artwork-88.jpg",
+      "title": "Portrait of the artist's wife",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "family"
+    },
+    {
+      "filename": "artwork-89.jpg",
+      "title": "Portrait of the artist's wife",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "family"
     }
   ]
 }

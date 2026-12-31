@@ -319,7 +319,7 @@ h1, h2, h3, h4 {
 }
 
 .gallery-title {
-    font-size: clamp(3rem, 7vw, 4.75rem);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
     font-weight: 500;
     line-height: 1;
     margin-bottom: var(--spacing-sm);
