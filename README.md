@@ -73,8 +73,10 @@ firestore.rules            # Firestore security rules (source of truth)
      "discovery": "X-rays"
    }
    ```
-   A portrait of people (the Tribes of India collection) uses only a name and an optional
-   place, shown on the label's second line, e.g. `"story": { "name": "Konyak women", "place": "Nagaland" }`.
+   Tribes of India and Inspired Works use only a name and an optional subtitle, shown on the
+   label's second line, e.g. `"story": { "name": "Konyak women", "subtitle": "Nagaland" }` or
+   `{ "name": "Inspired by Vincent van Gogh", "subtitle": "The Starry Night, 1889" }`.
+   Every Inspired Works painting must credit the original artist and work.
    Only add a story whose facts are confirmed. For the tribal portraits, follow the artist's
    own label on the back of the canvas, and name people respectfully ("Bhil woman", not "tribal").
 3. Preview with `npm run dev`, then open a pull request (below).
