@@ -245,16 +245,34 @@ function initViewer() {
         count.textContent = `${groupName} · ${index + 1} / ${items.length}`;
         title.textContent = tile.dataset.title;
         description.textContent = tile.dataset.description;
+        showStory(tile.dataset);
         // Warm the cache for the next painting
         const next = items[(index + 1) % items.length];
         if (next) new Image().src = next.dataset.full;
+    }
+
+    // Paintings with a story (scientists) show who they are and what they discovered
+    const story = document.getElementById('viewer-story');
+    const storyFields = {
+        storyName: document.getElementById('story-name'),
+        storyYears: document.getElementById('story-years'),
+        storyKnownFor: document.getElementById('story-known'),
+        storyYear: document.getElementById('story-year'),
+        storyDiscovery: document.getElementById('story-discovery'),
+    };
+    function showStory(data) {
+        const has = Boolean(data.storyName);
+        viewer.classList.toggle('has-story', has);
+        story.hidden = !has;
+        if (!has) return;
+        Object.entries(storyFields).forEach(([key, el]) => { el.textContent = data[key] || ''; });
     }
 
     closeBtn.addEventListener('click', close);
     viewer.querySelector('.viewer-prev').addEventListener('click', () => show(index - 1));
     viewer.querySelector('.viewer-next').addEventListener('click', () => show(index + 1));
     viewer.addEventListener('click', (e) => {
-        if (e.target === viewer || e.target.classList.contains('viewer-stage')) close();
+        if (e.target === viewer || e.target.classList.contains('viewer-stage') || e.target.classList.contains('viewer-body')) close();
     });
 
     document.addEventListener('keydown', (e) => {

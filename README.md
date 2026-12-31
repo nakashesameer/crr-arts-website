@@ -56,11 +56,24 @@ firestore.rules            # Firestore security rules (source of truth)
    }
    ```
    `category` picks the gallery collection: an `id` from `src/_data/galleryGroups.json`
-   (`deities`, `nature`, `people`, `masters`). A new collection is one more entry there.
+   (`deities`, `nature`, `people`, `scientists`, `family`, `masters`). A new collection is one more entry there.
    Within a collection, paintings show in the order of this file. `orientation` is kept for
    reference; tiles keep each painting's own shape. Title, medium and
    year are optional; the title is used as the image's alt text. They show as a
    viewer caption only if `SHOW_CAPTIONS` is turned on in `eleventy.config.js`.
+
+   A painting of a person can also carry a `story` (the scientists do). It adds a short
+   label under the tile and a "Known for" panel in the full-screen viewer:
+   ```json
+   "story": {
+     "name": "Wilhelm Röntgen",
+     "years": "1845–1923",
+     "knownFor": "Discovered X-rays and won the first Nobel Prize in Physics",
+     "year": "1895",
+     "discovery": "X-rays"
+   }
+   ```
+   Only add a story whose facts are confirmed.
 3. Preview with `npm run dev`, then open a pull request (below).
 
 To use an image elsewhere on a page: `{% image "file.jpg", "Alt text", "sizes" %}`.
