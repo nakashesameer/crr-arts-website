@@ -697,21 +697,6 @@
       "category": "family"
     },
     {
-      "filename": "artwork-100.jpg",
-      "title": "Portrait of Aryabhata",
-      "medium": "",
-      "year": "",
-      "orientation": "portrait",
-      "category": "scientists",
-      "story": {
-        "name": "Aryabhata",
-        "years": "476–550 CE",
-        "knownFor": "Mathematician and astronomer; his Aryabhatiya used place-value numbers and explained eclipses",
-        "year": "499 CE",
-        "discovery": "The Aryabhatiya"
-      }
-    },
-    {
       "filename": "artwork-101.jpg",
       "title": "Portrait of Johannes Gutenberg",
       "medium": "",
@@ -757,21 +742,6 @@
       }
     },
     {
-      "filename": "artwork-102.jpg",
-      "title": "Portrait of Blaise Pascal",
-      "medium": "",
-      "year": "",
-      "orientation": "portrait",
-      "category": "scientists",
-      "story": {
-        "name": "Blaise Pascal",
-        "years": "1623–1662",
-        "knownFor": "Built the Pascaline, one of the first mechanical calculators",
-        "year": "1642",
-        "discovery": "Mechanical calculator"
-      }
-    },
-    {
       "filename": "artwork-103.jpg",
       "title": "Portrait of Isaac Newton",
       "medium": "",
@@ -784,21 +754,6 @@
         "knownFor": "Set out the laws of motion and universal gravitation in his Principia",
         "year": "1687",
         "discovery": "Gravity"
-      }
-    },
-    {
-      "filename": "artwork-104.jpg",
-      "title": "Portrait of Daniel Gabriel Fahrenheit",
-      "medium": "",
-      "year": "",
-      "orientation": "portrait",
-      "category": "scientists",
-      "story": {
-        "name": "Daniel Gabriel Fahrenheit",
-        "years": "1686–1736",
-        "knownFor": "Made the mercury thermometer and the temperature scale named after him",
-        "year": "1714",
-        "discovery": "Mercury thermometer"
       }
     },
     {
@@ -844,36 +799,6 @@
         "knownFor": "Made the steam engine far more efficient with a separate condenser",
         "year": "1769",
         "discovery": "The steam engine"
-      }
-    },
-    {
-      "filename": "artwork-107.jpg",
-      "title": "Portrait of Johann Schweigger",
-      "medium": "",
-      "year": "",
-      "orientation": "portrait",
-      "category": "scientists",
-      "story": {
-        "name": "Johann Schweigger",
-        "years": "1779–1857",
-        "knownFor": "Built the first galvanometer for measuring electric current",
-        "year": "1820",
-        "discovery": "Galvanometer"
-      }
-    },
-    {
-      "filename": "artwork-108.jpg",
-      "title": "Portrait of Nicéphore Niépce",
-      "medium": "",
-      "year": "",
-      "orientation": "portrait",
-      "category": "scientists",
-      "story": {
-        "name": "Nicéphore Niépce",
-        "years": "1765–1833",
-        "knownFor": "Took the oldest surviving photograph made with a camera",
-        "year": "c. 1826",
-        "discovery": "Photography"
       }
     },
     {
@@ -979,21 +904,6 @@
         "knownFor": "Patented the telephone and made the first call",
         "year": "1876",
         "discovery": "The telephone"
-      }
-    },
-    {
-      "filename": "artwork-115.jpg",
-      "title": "Portrait of Thomas Edison",
-      "medium": "",
-      "year": "",
-      "orientation": "portrait",
-      "category": "scientists",
-      "story": {
-        "name": "Thomas Edison",
-        "years": "1847–1931",
-        "knownFor": "Made a long-lasting electric light bulb; also invented the phonograph",
-        "year": "1879",
-        "discovery": "The light bulb"
       }
     },
     {
@@ -1174,36 +1084,6 @@
         "knownFor": "Founded TIFR and led India’s atomic energy programme",
         "year": "1945",
         "discovery": "TIFR founded"
-      }
-    },
-    {
-      "filename": "artwork-98.jpg",
-      "title": "Portrait of J. Robert Oppenheimer",
-      "medium": "",
-      "year": "",
-      "orientation": "portrait",
-      "category": "scientists",
-      "story": {
-        "name": "J. Robert Oppenheimer",
-        "years": "1904–1967",
-        "knownFor": "Led the Los Alamos laboratory of the Manhattan Project",
-        "year": "1945",
-        "discovery": "Los Alamos"
-      }
-    },
-    {
-      "filename": "artwork-99.jpg",
-      "title": "Portrait of Sir M. Visvesvaraya",
-      "medium": "",
-      "year": "",
-      "orientation": "portrait",
-      "category": "scientists",
-      "story": {
-        "name": "Sir M. Visvesvaraya",
-        "years": "1861–1962",
-        "knownFor": "Engineer of the Krishna Raja Sagara dam; India marks Engineers’ Day on his birthday",
-        "year": "1955",
-        "discovery": "Bharat Ratna"
       }
     },
     {
