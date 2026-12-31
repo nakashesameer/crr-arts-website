@@ -33,7 +33,21 @@ async function artworkTile(artwork) {
         decoding: "async",
     });
 
-    return `<button type="button" class="tile" data-file="${artwork.filename}" data-full="${full}" data-alt="${escapeAttr(alt)}" data-title="${escapeAttr(title)}" data-description="${escapeAttr(description)}">${picture}</button>`;
+    const attrs = `data-file="${artwork.filename}" data-full="${full}" data-alt="${escapeAttr(alt)}" data-title="${escapeAttr(title)}" data-description="${escapeAttr(description)}"`;
+
+    // A painting with a "story" (e.g. a scientist's portrait) gets a short label under the
+    // tile and a story panel in the viewer
+    const story = artwork.story;
+    if (!story) return `<button type="button" class="tile" ${attrs}>${picture}</button>`;
+
+    const storyAttrs = ["name", "years", "knownFor", "year", "discovery"]
+        .map((key) => `data-story-${key.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}="${escapeAttr(story[key] || "")}"`)
+        .join(" ");
+    const kicker = [
+        story.year ? `<span class="tile-label-year">${escapeAttr(story.year)}</span>` : "",
+        escapeAttr(story.discovery || ""),
+    ].filter(Boolean).join(" · ");
+    return `<figure class="tile-card"><button type="button" class="tile" ${attrs} ${storyAttrs}>${picture}</button><figcaption class="tile-label">${kicker ? `<span class="tile-label-kicker">${kicker}</span>` : ""}<span class="tile-label-name">${escapeAttr(story.name)}</span>${story.years ? `<span class="tile-label-years">${escapeAttr(story.years)}</span>` : ""}</figcaption></figure>`;
 }
 
 export default function (eleventyConfig) {

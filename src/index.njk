@@ -65,10 +65,21 @@ description: Art portfolio of Chandrakant R Raut featuring paintings and artwork
             <p class="viewer-count" id="viewer-count" aria-live="polite"></p>
             <button type="button" class="viewer-close" aria-label="Close">&times;</button>
         </div>
-        <div class="viewer-stage">
-            <button type="button" class="viewer-nav viewer-prev" aria-label="Previous painting">&lsaquo;</button>
-            <img src="" alt="" id="viewer-image">
-            <button type="button" class="viewer-nav viewer-next" aria-label="Next painting">&rsaquo;</button>
+        <div class="viewer-body">
+            <div class="viewer-stage">
+                <button type="button" class="viewer-nav viewer-prev" aria-label="Previous painting">&lsaquo;</button>
+                <img src="" alt="" id="viewer-image">
+                <button type="button" class="viewer-nav viewer-next" aria-label="Next painting">&rsaquo;</button>
+            </div>
+            <aside class="viewer-story" id="viewer-story" aria-live="polite" hidden>
+                <p class="viewer-story-eyebrow">Painting by Chandrakant R Raut</p>
+                <h3 class="viewer-story-name" id="story-name"></h3>
+                <p class="viewer-story-years" id="story-years"></p>
+                <p class="viewer-story-label">Known for</p>
+                <p class="viewer-story-known" id="story-known"></p>
+                <p class="viewer-story-moment"><span class="viewer-story-year" id="story-year"></span> <span id="story-discovery"></span></p>
+                <p class="viewer-story-hint">Swipe or use the arrow keys</p>
+            </aside>
         </div>
         <div class="viewer-caption">
             <h3 id="viewer-title"></h3>
