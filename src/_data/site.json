@@ -1,11 +1,28 @@
 {
     "name": "Chandrakant R Raut",
     "url": "https://www.crrarts.com",
+    "theme": "dark",
     "nav": [
-        { "label": "Gallery", "url": "/index.html" },
-        { "label": "About", "url": "/about.html" },
-        { "label": "Accomplishments", "url": "/accomplishments.html" },
-        { "label": "Continents", "url": "/continents.html", "hidden": true },
-        { "label": "Contact", "url": "/contact.html" }
+        {
+            "label": "Gallery",
+            "url": "/index.html"
+        },
+        {
+            "label": "About",
+            "url": "/about.html"
+        },
+        {
+            "label": "Accomplishments",
+            "url": "/accomplishments.html"
+        },
+        {
+            "label": "Continents",
+            "url": "/continents.html",
+            "hidden": true
+        },
+        {
+            "label": "Contact",
+            "url": "/contact.html"
+        }
     ]
 }
