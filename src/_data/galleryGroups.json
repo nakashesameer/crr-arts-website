@@ -1,9 +1,9 @@
 {
   "groups": [
     { "id": "deities", "name": "Indian Deities", "featured": "artwork-63.jpg" },
-    { "id": "nature", "name": "Nature & Scenery", "featured": "artwork-66.jpg" },
+    { "id": "nature", "name": "Nature & Scenery", "featured": "artwork-22.jpg" },
     { "id": "people", "name": "People & Culture", "featured": "artwork-29.jpg" },
-    { "id": "family", "name": "Family Portraits", "featured": "artwork-87.jpg" },
+    { "id": "family", "name": "Family Portraits", "featured": "artwork-88.jpg" },
     { "id": "masters", "name": "Inspired Works", "featured": "artwork-18.jpg" }
   ]
 }
