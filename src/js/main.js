@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.querySelector('.collection')) {
         initCollections();
         initViewer();
+        initHeroCarousel();
     }
 });
 
@@ -96,6 +97,86 @@ function initCollections() {
             if (!expanded) section.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
         });
     });
+}
+
+/**
+ * Featured slideshow: one painting per collection, cross-fading every few seconds.
+ * Pauses on hover, keyboard focus, a hidden tab or the pause button; never plays by
+ * itself when the visitor has asked for reduced motion. Swipe or the dots move it by hand.
+ */
+function initHeroCarousel() {
+    const carousel = document.getElementById('hero-carousel');
+    if (!carousel) return;
+
+    const slides = Array.from(carousel.querySelectorAll('.hero-slide'));
+    const dots = Array.from(carousel.querySelectorAll('.hero-dot'));
+    const pauseBtn = carousel.querySelector('.hero-pause');
+    const groupLabel = document.getElementById('hero-group');
+    const DELAY = 5000;
+
+    let index = 0;
+    let timer = null;
+    let userPaused = prefersReducedMotion();
+    let hovering = false;
+    let focused = false;
+
+    function show(i) {
+        index = (i + slides.length) % slides.length;
+        slides.forEach((slide, n) => {
+            const active = n === index;
+            slide.classList.toggle('is-active', active);
+            slide.setAttribute('aria-hidden', String(!active));
+            slide.tabIndex = active ? 0 : -1;
+        });
+        dots.forEach((dot, n) => {
+            dot.classList.toggle('is-active', n === index);
+            if (n === index) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+        });
+        if (groupLabel) groupLabel.textContent = slides[index].dataset.group;
+    }
+
+    function update() {
+        clearInterval(timer);
+        timer = null;
+        const running = !userPaused && !hovering && !focused && !document.hidden;
+        if (running) timer = setInterval(() => show(index + 1), DELAY);
+        carousel.classList.toggle('is-paused', userPaused);
+        pauseBtn.setAttribute('aria-label', userPaused ? 'Play the slideshow' : 'Pause the slideshow');
+    }
+
+    dots.forEach((dot, n) => dot.addEventListener('click', () => { show(n); update(); }));
+    pauseBtn.addEventListener('click', () => { userPaused = !userPaused; update(); });
+
+    carousel.addEventListener('mouseenter', () => { hovering = true; update(); });
+    carousel.addEventListener('mouseleave', () => { hovering = false; update(); });
+    carousel.addEventListener('focusin', () => { focused = true; update(); });
+    carousel.addEventListener('focusout', (e) => {
+        if (!carousel.contains(e.relatedTarget)) { focused = false; update(); }
+    });
+    document.addEventListener('visibilitychange', update);
+    window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
+        userPaused = e.matches;
+        update();
+    });
+
+    // Swipe left/right on a phone
+    let startX = 0, startY = 0;
+    carousel.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { passive: true });
+    carousel.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+            show(index + (dx < 0 ? 1 : -1));
+            update();
+        }
+    });
+
+    show(0);
+    update();
 }
 
 function prefersReducedMotion() {

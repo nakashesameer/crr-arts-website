@@ -286,27 +286,113 @@ h1, h2, h3, h4 {
     align-items: center;
 }
 
-.gallery-hero-image {
-    display: block;
-    width: 100%;
+/* Featured slideshow: one painting from each collection, cross-fading */
+.hero-carousel {
+    position: relative;
+    aspect-ratio: 4 / 3;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0 0 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 0;
     border: 0;
     background: none;
     cursor: zoom-in;
-    border-radius: 14px;
-    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s ease, visibility 1.2s;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hero-slide img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 12px;
+    outline: 1px solid var(--color-frame);
+    outline-offset: -1px;
+}
+
+.hero-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+}
+
+.hero-dots {
+    display: flex;
+}
+
+/* 44px touch target round a small dot */
+.hero-dot {
+    width: 28px;
+    height: 44px;
+    border: 0;
+    background: none;
+    cursor: pointer;
     position: relative;
 }
 
-.gallery-hero-image img {
-    width: 100%;
-    max-height: 60vh;
-    object-fit: cover;
-    transition: transform 0.6s ease;
+.hero-dot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-text-muted);
+    transform: translate(-50%, -50%);
+    transition: width var(--transition), background var(--transition);
 }
 
-.gallery-hero-image:hover img {
-    transform: scale(1.02);
+.hero-dot.is-active::before {
+    width: 22px;
+    background: var(--color-highlight);
+}
+
+.hero-pause {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--color-text-light);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-pause .icon-play,
+.hero-carousel.is-paused .hero-pause .icon-pause {
+    display: none;
+}
+
+.hero-carousel.is-paused .hero-pause .icon-play {
+    display: block;
+}
+
+.hero-slide:focus-visible img,
+.hero-dot:focus-visible,
+.hero-pause:focus-visible {
+    outline: 3px solid var(--color-highlight);
+    outline-offset: 3px;
 }
 
 .gallery-eyebrow {
@@ -448,8 +534,7 @@ h1, h2, h3, h4 {
 }
 
 /* A faint hairline round each painting keeps dark paintings from melting into the page */
-.tile::after,
-.gallery-hero-image::after {
+.tile::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -469,8 +554,7 @@ h1, h2, h3, h4 {
     transform: scale(1.04);
 }
 
-.tile:focus-visible,
-.gallery-hero-image:focus-visible {
+.tile:focus-visible {
     outline: 3px solid var(--color-highlight);
     outline-offset: 3px;
 }
@@ -605,7 +689,7 @@ h1, h2, h3, h4 {
 
 @media (prefers-reduced-motion: reduce) {
     .tile img,
-    .gallery-hero-image img {
+    .hero-slide {
         transition: none;
     }
 }
@@ -1419,8 +1503,8 @@ blockquote cite {
         margin-bottom: var(--spacing-xl);
     }
 
-    .gallery-hero-image img {
-        max-height: 55vh;
+    .hero-carousel {
+        aspect-ratio: 1;
     }
 
     .collection-track {

@@ -15,7 +15,7 @@ Read README.md for layout, commands and how to add a painting.
 - Images: originals live in `src/images/`; always reference them through the `image` or
   `artworkTile` shortcodes so they get resized. Never commit `_site/`.
 - Gallery: each painting's `category` in `src/_data/artworks.json` puts it in a collection
-  defined in `src/_data/galleryGroups.json` (which also names the featured painting).
+  defined in `src/_data/galleryGroups.json`, where each collection's `featured` painting feeds the slideshow at the top of the Gallery.
   Order within a collection = order in `artworks.json`.
 - Keep the site dependency-free at runtime (plain JS/CSS, no frameworks).
 - `firestore.rules` is the source of truth for Firestore rules; after changing it, the
