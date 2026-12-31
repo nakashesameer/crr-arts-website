@@ -56,7 +56,7 @@ firestore.rules            # Firestore security rules (source of truth)
    }
    ```
    `category` picks the gallery collection: an `id` from `src/_data/galleryGroups.json`
-   (`deities`, `nature`, `people`, `scientists`, `family`, `masters`). A new collection is one more entry there.
+   (`deities`, `nature`, `people`, `scientists`, `presidents`, `family`, `masters`). A new collection is one more entry there.
    Within a collection, paintings show in the order of this file. `orientation` is kept for
    reference; tiles keep each painting's own shape. Title, medium and
    year are optional; the title is used as the image's alt text. They show as a
