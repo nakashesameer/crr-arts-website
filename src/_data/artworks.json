@@ -1238,18 +1238,6 @@
       }
     },
     {
-      "filename": "artwork-136.jpg",
-      "title": "Khasi woman, Tripura",
-      "medium": "",
-      "year": "2021",
-      "orientation": "portrait",
-      "category": "tribes",
-      "story": {
-        "name": "Khasi woman",
-        "subtitle": "Tripura"
-      }
-    },
-    {
       "filename": "artwork-137.jpg",
       "title": "Bonda women, Odisha",
       "medium": "",
@@ -1258,18 +1246,6 @@
       "category": "tribes",
       "story": {
         "name": "Bonda women",
-        "subtitle": "Odisha"
-      }
-    },
-    {
-      "filename": "artwork-138.jpg",
-      "title": "Khond woman, Odisha",
-      "medium": "",
-      "year": "2021",
-      "orientation": "landscape",
-      "category": "tribes",
-      "story": {
-        "name": "Khond woman",
         "subtitle": "Odisha"
       }
     },
