@@ -266,6 +266,11 @@ function initViewer() {
         story.hidden = !has;
         if (!has) return;
         Object.entries(storyFields).forEach(([key, el]) => { el.textContent = data[key] || ''; });
+        // Portraits of people have only a name and place: hide the empty parts
+        storyFields.storyYears.hidden = !data.storyYears;
+        document.getElementById('story-known-label').hidden = !data.storyKnownFor;
+        storyFields.storyKnownFor.hidden = !data.storyKnownFor;
+        document.getElementById('story-moment').hidden = !data.storyYear && !data.storyDiscovery;
     }
 
     closeBtn.addEventListener('click', close);

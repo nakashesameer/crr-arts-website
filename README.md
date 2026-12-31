@@ -56,7 +56,7 @@ firestore.rules            # Firestore security rules (source of truth)
    }
    ```
    `category` picks the gallery collection: an `id` from `src/_data/galleryGroups.json`
-   (`deities`, `nature`, `people`, `scientists`, `presidents`, `family`, `masters`). A new collection is one more entry there.
+   (`deities`, `nature`, `people`, `tribes`, `scientists`, `presidents`, `family`, `masters`). A new collection is one more entry there.
    Within a collection, paintings show in the order of this file. `orientation` is kept for
    reference; tiles keep each painting's own shape. Title, medium and
    year are optional; the title is used as the image's alt text. They show as a
@@ -73,7 +73,10 @@ firestore.rules            # Firestore security rules (source of truth)
      "discovery": "X-rays"
    }
    ```
-   Only add a story whose facts are confirmed.
+   A portrait of people (the Tribes of India collection) uses only a name and an optional
+   place, shown on the label's second line, e.g. `"story": { "name": "Konyak women", "place": "Nagaland" }`.
+   Only add a story whose facts are confirmed. For the tribal portraits, follow the artist's
+   own label on the back of the canvas, and name people respectfully ("Bhil woman", not "tribal").
 3. Preview with `npm run dev`, then open a pull request (below).
 
 To use an image elsewhere on a page: `{% image "file.jpg", "Alt text", "sizes" %}`.

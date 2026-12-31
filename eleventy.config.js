@@ -36,8 +36,9 @@ async function artworkTile(artwork) {
     const attrs = `data-file="${artwork.filename}" data-full="${full}" data-alt="${escapeAttr(alt)}" data-title="${escapeAttr(title)}" data-description="${escapeAttr(description)}"`;
 
     // A painting with a "story" (e.g. a scientist's portrait) gets a short label under the
-    // tile and a story panel in the viewer
-    const story = artwork.story;
+    // tile and a story panel in the viewer. Portraits of people (tribes) use just a name and
+    // a "place", shown on the label's second line.
+    const story = artwork.story ? { ...artwork.story, years: artwork.story.years || artwork.story.place } : null;
     if (!story) return `<button type="button" class="tile" ${attrs}>${picture}</button>`;
 
     const storyAttrs = ["name", "years", "knownFor", "year", "discovery"]
