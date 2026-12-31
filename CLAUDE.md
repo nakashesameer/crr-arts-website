@@ -13,8 +13,10 @@ Read README.md for layout, commands and how to add a painting.
 ## Conventions
 - Pages are Nunjucks (`src/*.njk`) with `layouts/base.njk`. Shared markup goes in the layout.
 - Images: originals live in `src/images/`; always reference them through the `image` or
-  `artworkCard` shortcodes so they get resized. Never commit `_site/`.
-- Gallery order = order in `src/_data/artworks.json`.
+  `artworkTile` shortcodes so they get resized. Never commit `_site/`.
+- Gallery: each painting's `category` in `src/_data/artworks.json` puts it in a collection
+  defined in `src/_data/galleryGroups.json` (which also names the featured painting).
+  Order within a collection = order in `artworks.json`.
 - Keep the site dependency-free at runtime (plain JS/CSS, no frameworks).
 - `firestore.rules` is the source of truth for Firestore rules; after changing it, the
   maintainer must publish it in the Firebase console.

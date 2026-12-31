@@ -23,7 +23,7 @@
     <link href="https://fonts.googleapis.com/css2?{% for f in pageFonts %}family={{ f }}&{% endfor %}display=swap" rel="stylesheet">
     {%- endif %}
 </head>
-<body>
+<body{% if site.theme == "dark" %} class="theme-dark"{% endif %}>
     <header class="header">
         <nav class="nav">
             <a href="/index.html" class="logo">{{ site.name }}</a>

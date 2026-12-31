@@ -5,427 +5,648 @@
       "title": "Lord Ganesha",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "deities"
     },
     {
       "filename": "artwork-1.jpg",
       "title": "Radha Krishna",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "deities"
     },
     {
       "filename": "artwork-15.jpg",
       "title": "Cairn at Catskills NY",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "nature"
     },
     {
       "filename": "artwork-22.jpg",
       "title": "Montana",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "nature"
     },
     {
       "filename": "artwork-27.jpg",
       "title": "Ship",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "nature"
     },
     {
       "filename": "artwork-3.jpg",
       "title": "Krishna",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "deities"
     },
     {
       "filename": "artwork-7.jpg",
       "title": "Sunrise",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "nature"
     },
     {
       "filename": "artwork-8.jpg",
       "title": "Full Moon",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "nature"
     },
     {
       "filename": "artwork-10.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "people"
     },
     {
       "filename": "artwork-16.jpg",
       "title": "Sunset",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-17.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-23.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-21.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-11.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-2.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "people"
     },
     {
       "filename": "artwork-29.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "people"
     },
     {
       "filename": "artwork-20.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "deities"
     },
     {
       "filename": "artwork-28.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "people"
     },
     {
       "filename": "artwork-5.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "deities"
     },
     {
       "filename": "artwork-6.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-25.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-12.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-13.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-9.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-18.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "masters"
     },
     {
       "filename": "artwork-19.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "masters"
     },
     {
       "filename": "artwork-30.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-31.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-32.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-33.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-34.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-35.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-36.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-37.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-39.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-40.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-65.jpg",
       "title": "Lighthouse",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-46.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-47.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-42.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-43.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-44.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-45.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-49.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-14.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-38.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "nature"
     },
     {
       "filename": "artwork-48.jpg",
       "title": "",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "people"
     },
     {
       "filename": "artwork-50.jpg",
       "title": "Siddhivinayak",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "deities"
     },
     {
       "filename": "artwork-53.jpg",
       "title": "Moonlit Sea",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "nature"
     },
     {
       "filename": "artwork-58.jpg",
       "title": "Two Children on the Beach",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "people"
     },
     {
       "filename": "artwork-62.jpg",
       "title": "Rock Arch over the Road",
       "medium": "",
       "year": "",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "category": "nature"
     },
     {
       "filename": "artwork-51.jpg",
       "title": "Countryside House and Flower Field",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-52.jpg",
       "title": "Golden Gate from the Beach",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-55.jpg",
       "title": "Lake with Pines and Rocks",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-56.jpg",
       "title": "Niagara Falls",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-57.jpg",
       "title": "Waterfall",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-59.jpg",
       "title": "Autumn House",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-60.jpg",
       "title": "Mountains and Pink Shore",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-61.jpg",
       "title": "Palm Trees on the Beach",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
     },
     {
       "filename": "artwork-63.jpg",
       "title": "Krishna and Arjuna",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "deities"
     },
     {
       "filename": "artwork-64.jpg",
       "title": "Moon over the Sea",
       "medium": "",
       "year": "",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-66.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-67.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-68.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-69.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-70.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-71.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-72.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-73.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-74.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-75.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-76.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-77.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-78.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-79.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-80.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-81.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-82.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-83.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-84.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-85.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
     }
   ]
 }

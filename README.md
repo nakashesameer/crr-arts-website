@@ -19,6 +19,7 @@ npm run build    # production build into _site/
 src/
 ├── _data/
 │   ├── artworks.json      # the gallery — one entry per painting
+│   ├── galleryGroups.json # gallery collections (order, names) and the featured painting
 │   └── site.json          # site name, URL, navigation
 ├── _includes/layouts/
 │   └── base.njk           # shared <head>, header/nav, footer
@@ -27,7 +28,7 @@ src/
 ├── accomplishments.njk    # Accomplishments
 ├── contact.njk            # Visitor comments (Firebase)
 ├── css/styles.css
-├── js/main.js             # gallery "Load More", lightbox, mobile nav
+├── js/main.js             # gallery rows, full-screen viewer, mobile nav
 ├── js/comments.js         # Firestore comments + App Check
 ├── sw.njk                 # service worker (cache versioned per build)
 ├── images/                # ORIGINAL full-size images (never edit output)
@@ -50,12 +51,16 @@ firestore.rules            # Firestore security rules (source of truth)
      "title": "Sunset over Sahyadri",
      "medium": "Oil on canvas",
      "year": "2026",
-     "orientation": "landscape"
+     "orientation": "landscape",
+     "category": "nature"
    }
    ```
-   `orientation` is `portrait` (4:5 card) or `landscape` (5:4 card). Title, medium and
+   `category` picks the gallery collection: an `id` from `src/_data/galleryGroups.json`
+   (`deities`, `nature`, `people`, `masters`). A new collection is one more entry there.
+   Within a collection, paintings show in the order of this file. `orientation` is kept for
+   reference; tiles keep each painting's own shape. Title, medium and
    year are optional; the title is used as the image's alt text. They show as a
-   lightbox caption only if `SHOW_CAPTIONS` is turned on in `eleventy.config.js`.
+   viewer caption only if `SHOW_CAPTIONS` is turned on in `eleventy.config.js`.
 3. Preview with `npm run dev`, then open a pull request (below).
 
 To use an image elsewhere on a page: `{% image "file.jpg", "Alt text", "sizes" %}`.

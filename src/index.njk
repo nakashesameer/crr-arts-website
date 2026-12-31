@@ -3,30 +3,60 @@ layout: layouts/base.njk
 permalink: /index.html
 description: Art portfolio of Chandrakant R Raut featuring paintings and artwork
 ---
-        <section class="gallery-section">
-
-            <div class="gallery-grid" id="gallery-grid">
-                {%- for artwork in artworks.artworks %}
-                {% artworkCard artwork %}
-                {%- endfor %}
-            </div>
-
-            <div class="load-more-container">
-                <button class="btn btn-secondary" id="load-more-btn">Load More</button>
-                <p class="gallery-count" id="gallery-count"></p>
+{%- set all = artworks.artworks %}
+{%- set featured = all | findArtwork(galleryGroups.featured) %}
+{%- set featuredGroup = galleryGroups.groups | findGroup(featured.category) %}
+        <section class="gallery-hero">
+            <button type="button" class="gallery-hero-image" data-open="{{ featured.filename }}" aria-label="View the featured painting full screen">
+                {% image featured.filename, featured.title or "Painting by Chandrakant R Raut", "(max-width: 768px) 100vw, 640px" %}
+            </button>
+            <div class="gallery-hero-text">
+                <p class="gallery-eyebrow">Featured · {{ featuredGroup.name }}</p>
+                <h1 class="gallery-title">Gallery</h1>
+                <p class="gallery-lede">{{ all | length }} paintings in {{ galleryGroups.groups | length }} collections. Tap any painting to see it full screen.</p>
+                <nav class="gallery-chips" aria-label="Collections">
+                    {%- for g in galleryGroups.groups %}
+                    <a class="chip" href="#{{ g.id }}">{{ g.name }} <span>{{ all | inGroup(g.id) | length }}</span></a>
+                    {%- endfor %}
+                </nav>
             </div>
         </section>
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" aria-label="Close">&times;</button>
-        <button class="lightbox-prev" aria-label="Previous">&lsaquo;</button>
-        <button class="lightbox-next" aria-label="Next">&rsaquo;</button>
-        <div class="lightbox-content">
-            <img src="" alt="" id="lightbox-image">
-            <div class="lightbox-caption">
-                <h3 id="lightbox-title"></h3>
-                <p id="lightbox-description"></p>
+        {%- for g in galleryGroups.groups %}
+        {%- set items = all | inGroup(g.id) %}
+        {%- if items | length %}
+        <section class="collection" id="{{ g.id }}" data-group="{{ g.name }}">
+            <div class="collection-head">
+                <h2>{{ g.name }} <span class="collection-count">{{ items | length }}</span></h2>
+                <div class="collection-actions">
+                    <button type="button" class="row-scroll" data-dir="-1" aria-label="Scroll {{ g.name }} left">&lsaquo;</button>
+                    <button type="button" class="row-scroll" data-dir="1" aria-label="Scroll {{ g.name }} right">&rsaquo;</button>
+                    <button type="button" class="see-all" aria-expanded="false">See all</button>
+                </div>
             </div>
+            <div class="collection-track">
+                {%- for artwork in items %}
+                {% artworkTile artwork %}
+                {%- endfor %}
+            </div>
+        </section>
+        {%- endif %}
+        {%- endfor %}
+
+    <!-- Full-screen viewer -->
+    <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Painting viewer" hidden>
+        <div class="viewer-top">
+            <p class="viewer-count" id="viewer-count" aria-live="polite"></p>
+            <button type="button" class="viewer-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="viewer-stage">
+            <button type="button" class="viewer-nav viewer-prev" aria-label="Previous painting">&lsaquo;</button>
+            <img src="" alt="" id="viewer-image">
+            <button type="button" class="viewer-nav viewer-next" aria-label="Next painting">&rsaquo;</button>
+        </div>
+        <div class="viewer-caption">
+            <h3 id="viewer-title"></h3>
+            <p id="viewer-description"></p>
+            <p class="viewer-hint">Swipe or use the arrow keys</p>
         </div>
     </div>

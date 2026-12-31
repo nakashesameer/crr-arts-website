@@ -19,8 +19,8 @@ async function image(filename, alt, sizes = "100vw", extraAttrs = {}) {
     return generateHTML(metadata, { alt, sizes, loading: "lazy", decoding: "async", ...extraAttrs });
 }
 
-// Gallery card for one entry in _data/artworks.json
-async function artworkCard(artwork) {
+// Gallery tile for one entry in _data/artworks.json: a button that opens the full-screen viewer
+async function artworkTile(artwork) {
     const metadata = await Image(`src/images/${artwork.filename}`, IMAGE_OPTIONS);
     const full = metadata.webp[metadata.webp.length - 1].url;
     const alt = artwork.title || "Painting by Chandrakant R Raut";
@@ -28,20 +28,20 @@ async function artworkCard(artwork) {
     const description = SHOW_CAPTIONS ? [artwork.medium, artwork.year].filter(Boolean).join(", ") : "";
     const picture = generateHTML(metadata, {
         alt,
-        sizes: "(max-width: 768px) 100vw, 400px",
+        sizes: "(max-width: 768px) 60vw, 360px",
         loading: "lazy",
         decoding: "async",
     });
-    const landscape = artwork.orientation === "landscape" ? " landscape" : "";
 
-    return `<article class="artwork-card${landscape}" data-full="${full}" data-title="${escapeAttr(title)}" data-description="${escapeAttr(description)}">
-    <div class="artwork-image">${picture}</div>
-</article>`;
+    return `<button type="button" class="tile" data-file="${artwork.filename}" data-full="${full}" data-alt="${escapeAttr(alt)}" data-title="${escapeAttr(title)}" data-description="${escapeAttr(description)}">${picture}</button>`;
 }
 
 export default function (eleventyConfig) {
     eleventyConfig.addAsyncShortcode("image", image);
-    eleventyConfig.addAsyncShortcode("artworkCard", artworkCard);
+    eleventyConfig.addAsyncShortcode("artworkTile", artworkTile);
+    eleventyConfig.addFilter("inGroup", (artworks, id) => artworks.filter((a) => a.category === id));
+    eleventyConfig.addFilter("findGroup", (groups, id) => groups.find((g) => g.id === id));
+    eleventyConfig.addFilter("findArtwork", (artworks, filename) => artworks.find((a) => a.filename === filename));
     eleventyConfig.addFilter("toLocaleString", (n) => Number(n).toLocaleString("en-US"));
 
     // Build timestamp, used to version the service worker cache
