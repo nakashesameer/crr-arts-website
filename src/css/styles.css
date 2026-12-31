@@ -757,6 +757,10 @@ h1, h2, h3, h4 {
     line-height: 1.05;
 }
 
+.viewer-story [hidden] {
+    display: none;
+}
+
 .viewer-story-years {
     margin-top: 0.5rem;
     padding-bottom: 1.75rem;

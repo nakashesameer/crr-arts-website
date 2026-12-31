@@ -18,6 +18,9 @@ Read README.md for layout, commands and how to add a painting.
   defined in `src/_data/galleryGroups.json`, where each collection's `featured` painting feeds the slideshow at the top of the Gallery.
   An optional `story` (name, years, knownFor, year, discovery) adds a label under the tile and a
   story panel in the viewer; only add identities and facts the family has confirmed.
+  Tribes of India and Inspired Works use just `name` + optional `subtitle`. Both are sensitive:
+  tribal labels follow the artist's notes with respectful names and no added ethnographic
+  claims; every Inspired Works painting credits the original artist and work.
   Order within a collection = order in `artworks.json`.
 - Keep the site dependency-free at runtime (plain JS/CSS, no frameworks).
 - `firestore.rules` is the source of truth for Firestore rules; after changing it, the

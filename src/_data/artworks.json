@@ -194,19 +194,27 @@
     },
     {
       "filename": "artwork-18.jpg",
-      "title": "",
+      "title": "Inspired by Vincent van Gogh’s The Starry Night",
       "medium": "",
       "year": "",
       "orientation": "landscape",
-      "category": "masters"
+      "category": "masters",
+      "story": {
+        "name": "Inspired by Vincent van Gogh",
+        "subtitle": "The Starry Night, 1889"
+      }
     },
     {
       "filename": "artwork-19.jpg",
-      "title": "",
+      "title": "Inspired by Pablo Picasso’s Mediterranean Landscape",
       "medium": "",
       "year": "",
       "orientation": "landscape",
-      "category": "masters"
+      "category": "masters",
+      "story": {
+        "name": "Inspired by Pablo Picasso",
+        "subtitle": "Mediterranean Landscape, 1952"
+      }
     },
     {
       "filename": "artwork-30.jpg",
@@ -650,6 +658,14 @@
     },
     {
       "filename": "artwork-130.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-149.jpg",
       "title": "",
       "medium": "",
       "year": "",
@@ -1160,6 +1176,212 @@
         "year": "1776",
         "discovery": "Declaration of Independence"
       }
+    },
+    {
+      "filename": "artwork-131.jpg",
+      "title": "Konyak men, Nagaland",
+      "medium": "",
+      "year": "2021",
+      "orientation": "landscape",
+      "category": "tribes",
+      "story": {
+        "name": "Konyak men",
+        "subtitle": "Nagaland"
+      }
+    },
+    {
+      "filename": "artwork-132.jpg",
+      "title": "Konyak women, Nagaland",
+      "medium": "",
+      "year": "2021",
+      "orientation": "landscape",
+      "category": "tribes",
+      "story": {
+        "name": "Konyak women",
+        "subtitle": "Nagaland"
+      }
+    },
+    {
+      "filename": "artwork-133.jpg",
+      "title": "Khasi women, Meghalaya",
+      "medium": "",
+      "year": "2021",
+      "orientation": "landscape",
+      "category": "tribes",
+      "story": {
+        "name": "Khasi women",
+        "subtitle": "Meghalaya"
+      }
+    },
+    {
+      "filename": "artwork-134.jpg",
+      "title": "Apatani people, Arunachal Pradesh",
+      "medium": "",
+      "year": "2021",
+      "orientation": "landscape",
+      "category": "tribes",
+      "story": {
+        "name": "Apatani people",
+        "subtitle": "Arunachal Pradesh"
+      }
+    },
+    {
+      "filename": "artwork-135.jpg",
+      "title": "Garo woman, Assam",
+      "medium": "",
+      "year": "2021",
+      "orientation": "portrait",
+      "category": "tribes",
+      "story": {
+        "name": "Garo woman",
+        "subtitle": "Assam"
+      }
+    },
+    {
+      "filename": "artwork-136.jpg",
+      "title": "Khasi woman, Tripura",
+      "medium": "",
+      "year": "2021",
+      "orientation": "portrait",
+      "category": "tribes",
+      "story": {
+        "name": "Khasi woman",
+        "subtitle": "Tripura"
+      }
+    },
+    {
+      "filename": "artwork-137.jpg",
+      "title": "Bonda women, Odisha",
+      "medium": "",
+      "year": "2021",
+      "orientation": "landscape",
+      "category": "tribes",
+      "story": {
+        "name": "Bonda women",
+        "subtitle": "Odisha"
+      }
+    },
+    {
+      "filename": "artwork-138.jpg",
+      "title": "Khond woman, Odisha",
+      "medium": "",
+      "year": "2021",
+      "orientation": "landscape",
+      "category": "tribes",
+      "story": {
+        "name": "Khond woman",
+        "subtitle": "Odisha"
+      }
+    },
+    {
+      "filename": "artwork-139.jpg",
+      "title": "Brokpa woman, Ladakh",
+      "medium": "",
+      "year": "2021",
+      "orientation": "portrait",
+      "category": "tribes",
+      "story": {
+        "name": "Brokpa woman",
+        "subtitle": "Ladakh"
+      }
+    },
+    {
+      "filename": "artwork-140.jpg",
+      "title": "Women from Himachal Pradesh",
+      "medium": "",
+      "year": "2021",
+      "orientation": "landscape",
+      "category": "tribes",
+      "story": {
+        "name": "Women from Himachal Pradesh"
+      }
+    },
+    {
+      "filename": "artwork-141.jpg",
+      "title": "Rongpa (Bhotiya) woman, Uttarakhand",
+      "medium": "",
+      "year": "2021",
+      "orientation": "portrait",
+      "category": "tribes",
+      "story": {
+        "name": "Rongpa (Bhotiya) woman",
+        "subtitle": "Uttarakhand"
+      }
+    },
+    {
+      "filename": "artwork-142.jpg",
+      "title": "Woman from Jammu & Kashmir",
+      "medium": "",
+      "year": "2021",
+      "orientation": "portrait",
+      "category": "tribes",
+      "story": {
+        "name": "Woman from Jammu & Kashmir"
+      }
+    },
+    {
+      "filename": "artwork-143.jpg",
+      "title": "Woman from Jhabua, Madhya Pradesh",
+      "medium": "",
+      "year": "2021",
+      "orientation": "portrait",
+      "category": "tribes",
+      "story": {
+        "name": "Woman from Jhabua",
+        "subtitle": "Madhya Pradesh"
+      }
+    },
+    {
+      "filename": "artwork-144.jpg",
+      "title": "Woman from Ludiya, Kutch, Gujarat",
+      "medium": "",
+      "year": "2021",
+      "orientation": "portrait",
+      "category": "tribes",
+      "story": {
+        "name": "Woman from Ludiya, Kutch",
+        "subtitle": "Gujarat"
+      }
+    },
+    {
+      "filename": "artwork-145.jpg",
+      "title": "Bhil woman, Maharashtra",
+      "medium": "",
+      "year": "2021",
+      "orientation": "portrait",
+      "category": "tribes",
+      "story": {
+        "name": "Bhil woman",
+        "subtitle": "Maharashtra"
+      }
+    },
+    {
+      "filename": "artwork-146.jpg",
+      "title": "Banjara woman, Karnataka",
+      "medium": "",
+      "year": "2021",
+      "orientation": "portrait",
+      "category": "tribes",
+      "story": {
+        "name": "Banjara woman",
+        "subtitle": "Karnataka"
+      }
+    },
+    {
+      "filename": "artwork-147.jpg",
+      "title": "",
+      "medium": "",
+      "year": "2021",
+      "orientation": "portrait",
+      "category": "tribes"
+    },
+    {
+      "filename": "artwork-148.jpg",
+      "title": "",
+      "medium": "",
+      "year": "2021",
+      "orientation": "portrait",
+      "category": "tribes"
     }
   ]
 }
