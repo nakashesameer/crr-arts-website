@@ -19,7 +19,7 @@ npm run build    # production build into _site/
 src/
 ├── _data/
 │   ├── artworks.json      # the gallery — one entry per painting
-│   ├── galleryGroups.json # gallery collections (order, names) and the featured painting
+│   ├── galleryGroups.json # gallery collections (order, names, each one's featured painting)
 │   └── site.json          # site name, URL, navigation
 ├── _includes/layouts/
 │   └── base.njk           # shared <head>, header/nav, footer
