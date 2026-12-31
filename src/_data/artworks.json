@@ -649,6 +649,22 @@
       "category": "nature"
     },
     {
+      "filename": "artwork-130.jpg",
+      "title": "",
+      "medium": "",
+      "year": "",
+      "orientation": "landscape",
+      "category": "nature"
+    },
+    {
+      "filename": "artwork-129.jpg",
+      "title": "Portrait of the artist's father",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "family"
+    },
+    {
       "filename": "artwork-86.jpg",
       "title": "Self-portrait",
       "medium": "",
@@ -681,6 +697,36 @@
       "category": "family"
     },
     {
+      "filename": "artwork-100.jpg",
+      "title": "Portrait of Aryabhata",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Aryabhata",
+        "years": "476–550 CE",
+        "knownFor": "Mathematician and astronomer; his Aryabhatiya used place-value numbers and explained eclipses",
+        "year": "499 CE",
+        "discovery": "The Aryabhatiya"
+      }
+    },
+    {
+      "filename": "artwork-101.jpg",
+      "title": "Portrait of Johannes Gutenberg",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Johannes Gutenberg",
+        "years": "c. 1400–1468",
+        "knownFor": "Brought printing with movable metal type to Europe",
+        "year": "c. 1450",
+        "discovery": "The printing press"
+      }
+    },
+    {
       "filename": "artwork-90.jpg",
       "title": "Portrait of Leonardo da Vinci",
       "medium": "",
@@ -711,6 +757,51 @@
       }
     },
     {
+      "filename": "artwork-102.jpg",
+      "title": "Portrait of Blaise Pascal",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Blaise Pascal",
+        "years": "1623–1662",
+        "knownFor": "Built the Pascaline, one of the first mechanical calculators",
+        "year": "1642",
+        "discovery": "Mechanical calculator"
+      }
+    },
+    {
+      "filename": "artwork-103.jpg",
+      "title": "Portrait of Isaac Newton",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Isaac Newton",
+        "years": "1643–1727",
+        "knownFor": "Set out the laws of motion and universal gravitation in his Principia",
+        "year": "1687",
+        "discovery": "Gravity"
+      }
+    },
+    {
+      "filename": "artwork-104.jpg",
+      "title": "Portrait of Daniel Gabriel Fahrenheit",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Daniel Gabriel Fahrenheit",
+        "years": "1686–1736",
+        "knownFor": "Made the mercury thermometer and the temperature scale named after him",
+        "year": "1714",
+        "discovery": "Mercury thermometer"
+      }
+    },
+    {
       "filename": "artwork-92.jpg",
       "title": "Portrait of William Cullen",
       "medium": "",
@@ -723,6 +814,141 @@
         "knownFor": "Gave the first known demonstration of artificial refrigeration",
         "year": "1750s",
         "discovery": "Artificial cooling"
+      }
+    },
+    {
+      "filename": "artwork-105.jpg",
+      "title": "Portrait of Benjamin Franklin",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Benjamin Franklin",
+        "years": "1706–1790",
+        "knownFor": "Showed that lightning is electricity and invented the lightning rod",
+        "year": "1752",
+        "discovery": "Lightning and electricity"
+      }
+    },
+    {
+      "filename": "artwork-106.jpg",
+      "title": "Portrait of James Watt",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "James Watt",
+        "years": "1736–1819",
+        "knownFor": "Made the steam engine far more efficient with a separate condenser",
+        "year": "1769",
+        "discovery": "The steam engine"
+      }
+    },
+    {
+      "filename": "artwork-107.jpg",
+      "title": "Portrait of Johann Schweigger",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Johann Schweigger",
+        "years": "1779–1857",
+        "knownFor": "Built the first galvanometer for measuring electric current",
+        "year": "1820",
+        "discovery": "Galvanometer"
+      }
+    },
+    {
+      "filename": "artwork-108.jpg",
+      "title": "Portrait of Nicéphore Niépce",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Nicéphore Niépce",
+        "years": "1765–1833",
+        "knownFor": "Took the oldest surviving photograph made with a camera",
+        "year": "c. 1826",
+        "discovery": "Photography"
+      }
+    },
+    {
+      "filename": "artwork-109.jpg",
+      "title": "Portrait of Michael Faraday",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Michael Faraday",
+        "years": "1791–1867",
+        "knownFor": "Discovered electromagnetic induction, the basis of generators and transformers",
+        "year": "1831",
+        "discovery": "Electromagnetic induction"
+      }
+    },
+    {
+      "filename": "artwork-110.jpg",
+      "title": "Portrait of Samuel Morse",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Samuel Morse",
+        "years": "1791–1872",
+        "knownFor": "Developed the electric telegraph and Morse code",
+        "year": "1837",
+        "discovery": "The telegraph"
+      }
+    },
+    {
+      "filename": "artwork-111.jpg",
+      "title": "Portrait of Charles Darwin",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Charles Darwin",
+        "years": "1809–1882",
+        "knownFor": "Explained evolution by natural selection in On the Origin of Species",
+        "year": "1859",
+        "discovery": "Evolution"
+      }
+    },
+    {
+      "filename": "artwork-112.jpg",
+      "title": "Portrait of Richard Jordan Gatling",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Richard Jordan Gatling",
+        "years": "1818–1903",
+        "knownFor": "Invented the Gatling gun, an early rapid-fire gun",
+        "year": "1862",
+        "discovery": "The Gatling gun"
+      }
+    },
+    {
+      "filename": "artwork-113.jpg",
+      "title": "Portrait of Alfred Nobel",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Alfred Nobel",
+        "years": "1833–1896",
+        "knownFor": "Invented dynamite and founded the Nobel Prizes",
+        "year": "1867",
+        "discovery": "Dynamite"
       }
     },
     {
@@ -741,6 +967,36 @@
       }
     },
     {
+      "filename": "artwork-114.jpg",
+      "title": "Portrait of Alexander Graham Bell",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Alexander Graham Bell",
+        "years": "1847–1922",
+        "knownFor": "Patented the telephone and made the first call",
+        "year": "1876",
+        "discovery": "The telephone"
+      }
+    },
+    {
+      "filename": "artwork-115.jpg",
+      "title": "Portrait of Thomas Edison",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Thomas Edison",
+        "years": "1847–1931",
+        "knownFor": "Made a long-lasting electric light bulb; also invented the phonograph",
+        "year": "1879",
+        "discovery": "The light bulb"
+      }
+    },
+    {
       "filename": "artwork-94.jpg",
       "title": "Portrait of Karl Benz",
       "medium": "",
@@ -756,6 +1012,66 @@
       }
     },
     {
+      "filename": "artwork-116.jpg",
+      "title": "Portrait of Nikola Tesla",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Nikola Tesla",
+        "years": "1856–1943",
+        "knownFor": "Developed the AC induction motor and alternating-current power",
+        "year": "1888",
+        "discovery": "AC induction motor"
+      }
+    },
+    {
+      "filename": "artwork-117.jpg",
+      "title": "Portrait of John J. Loud",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "John J. Loud",
+        "years": "1844–1916",
+        "knownFor": "Patented the first ballpoint pen",
+        "year": "1888",
+        "discovery": "Ballpoint pen"
+      }
+    },
+    {
+      "filename": "artwork-118.jpg",
+      "title": "Portrait of Rudolf Diesel",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Rudolf Diesel",
+        "years": "1858–1913",
+        "knownFor": "Invented the diesel engine",
+        "year": "1893",
+        "discovery": "The diesel engine"
+      }
+    },
+    {
+      "filename": "artwork-119.jpg",
+      "title": "Portrait of Guglielmo Marconi",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Guglielmo Marconi",
+        "years": "1874–1937",
+        "knownFor": "Pioneered long-distance radio; Nobel Prize in Physics 1909",
+        "year": "1895",
+        "discovery": "Radio"
+      }
+    },
+    {
       "filename": "artwork-95.jpg",
       "title": "Portrait of Wilhelm Röntgen",
       "medium": "",
@@ -768,6 +1084,21 @@
         "knownFor": "Discovered X-rays and won the first Nobel Prize in Physics",
         "year": "1895",
         "discovery": "X-rays"
+      }
+    },
+    {
+      "filename": "artwork-120.jpg",
+      "title": "Portrait of Henri Becquerel",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Henri Becquerel",
+        "years": "1852–1908",
+        "knownFor": "Discovered radioactivity; shared the 1903 Nobel Prize in Physics",
+        "year": "1896",
+        "discovery": "Radioactivity"
       }
     },
     {
@@ -801,6 +1132,51 @@
       }
     },
     {
+      "filename": "artwork-121.jpg",
+      "title": "Portrait of C. V. Raman",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "C. V. Raman",
+        "years": "1888–1970",
+        "knownFor": "Discovered how light scatters in matter; Nobel Prize in Physics 1930",
+        "year": "1928",
+        "discovery": "The Raman effect"
+      }
+    },
+    {
+      "filename": "artwork-122.jpg",
+      "title": "Portrait of Eric Fawcett",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Eric Fawcett",
+        "years": "1908–1987",
+        "knownFor": "Co-discovered polythene at ICI with Reginald Gibson",
+        "year": "1933",
+        "discovery": "Polythene"
+      }
+    },
+    {
+      "filename": "artwork-123.jpg",
+      "title": "Portrait of Homi J. Bhabha",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Homi J. Bhabha",
+        "years": "1909–1966",
+        "knownFor": "Founded TIFR and led India’s atomic energy programme",
+        "year": "1945",
+        "discovery": "TIFR founded"
+      }
+    },
+    {
       "filename": "artwork-98.jpg",
       "title": "Portrait of J. Robert Oppenheimer",
       "medium": "",
@@ -828,6 +1204,81 @@
         "knownFor": "Engineer of the Krishna Raja Sagara dam; India marks Engineers’ Day on his birthday",
         "year": "1955",
         "discovery": "Bharat Ratna"
+      }
+    },
+    {
+      "filename": "artwork-124.jpg",
+      "title": "Portrait of Vikram Sarabhai",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Vikram Sarabhai",
+        "years": "1919–1971",
+        "knownFor": "Founded ISRO and started India’s space programme",
+        "year": "1969",
+        "discovery": "ISRO founded"
+      }
+    },
+    {
+      "filename": "artwork-125.jpg",
+      "title": "Portrait of Martin Cooper",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "Martin Cooper",
+        "years": "born 1928",
+        "knownFor": "Made the first call on a handheld mobile phone",
+        "year": "1973",
+        "discovery": "Mobile phone"
+      }
+    },
+    {
+      "filename": "artwork-126.jpg",
+      "title": "Portrait of A. P. J. Abdul Kalam",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "scientists",
+      "story": {
+        "name": "A. P. J. Abdul Kalam",
+        "years": "1931–2015",
+        "knownFor": "Led the SLV-3 rocket that put India’s Rohini satellite in orbit; 11th President of India",
+        "year": "1980",
+        "discovery": "SLV-3 launch"
+      }
+    },
+    {
+      "filename": "artwork-127.jpg",
+      "title": "Portrait of George Washington",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "presidents",
+      "story": {
+        "name": "George Washington",
+        "years": "1732–1799",
+        "knownFor": "Led the Continental Army and became the first President of the United States",
+        "year": "1789",
+        "discovery": "First US President"
+      }
+    },
+    {
+      "filename": "artwork-128.jpg",
+      "title": "Portrait of Thomas Jefferson",
+      "medium": "",
+      "year": "",
+      "orientation": "portrait",
+      "category": "presidents",
+      "story": {
+        "name": "Thomas Jefferson",
+        "years": "1743–1826",
+        "knownFor": "Principal author of the Declaration of Independence; third US President",
+        "year": "1776",
+        "discovery": "Declaration of Independence"
       }
     }
   ]

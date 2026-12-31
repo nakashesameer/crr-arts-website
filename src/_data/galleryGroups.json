@@ -4,6 +4,7 @@
     { "id": "nature", "name": "Nature & Scenery", "featured": "artwork-22.jpg" },
     { "id": "people", "name": "People & Culture", "featured": "artwork-29.jpg" },
     { "id": "scientists", "name": "Scientists & Inventors", "featured": "artwork-97.jpg" },
+    { "id": "presidents", "name": "Presidents", "featured": "artwork-127.jpg" },
     { "id": "family", "name": "Family Portraits", "featured": "artwork-88.jpg" },
     { "id": "masters", "name": "Inspired Works", "featured": "artwork-18.jpg" }
   ]
