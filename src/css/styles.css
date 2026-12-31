@@ -894,6 +894,123 @@ h1, h2, h3, h4 {
     margin-bottom: var(--spacing-sm);
 }
 
+/* Tribute to Mr. Raut's teacher (About page) */
+.about-tribute {
+    clear: both;
+    scroll-margin-top: 110px;
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+}
+
+.about-tribute .about-tribute-eyebrow,
+.tribute-band-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-highlight);
+}
+
+.about-tribute h2 {
+    margin: 0.4rem 0 var(--spacing-sm);
+    font-size: 1.9rem;
+}
+
+.about-tribute p {
+    color: var(--color-text-light);
+}
+
+.about-tribute-portraits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 360px));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.about-tribute-portraits figure {
+    margin: 0;
+}
+
+.about-tribute-portraits img {
+    width: 100%;
+    height: auto;
+    display: block;
+    outline: 1px solid var(--color-frame);
+    outline-offset: -1px;
+}
+
+/* Slim tribute strip on the Gallery, linking to the About page */
+.tribute-band {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    max-width: var(--max-width);
+    margin: calc(-1 * var(--spacing-lg)) auto var(--spacing-xl);
+    padding: 0.9rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-tile);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+
+.tribute-band:hover,
+.tribute-band:focus-visible {
+    border-color: var(--color-highlight);
+}
+
+.tribute-band-portraits {
+    display: flex;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.tribute-band-portraits img {
+    height: 72px;
+    width: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+.tribute-band-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.tribute-band-title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.tribute-band-link {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.tribute-band:hover .tribute-band-link {
+    color: var(--color-highlight);
+}
+
+@media (max-width: 480px) {
+    .tribute-band {
+        gap: 0.9rem;
+        padding: 0.8rem 0.9rem;
+    }
+
+    .tribute-band-portraits img {
+        height: 56px;
+    }
+
+    .tribute-band-title {
+        font-size: 1.05rem;
+    }
+}
+
 blockquote {
     font-family: var(--font-serif);
     font-size: 1.25rem;

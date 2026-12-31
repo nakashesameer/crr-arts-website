@@ -38,6 +38,18 @@ description: Art portfolio of Chandrakant R Raut featuring paintings and artwork
             </div>
         </section>
 
+        <a class="tribute-band" href="/about.html#teacher">
+            <span class="tribute-band-portraits" aria-hidden="true">
+                {% image "teacher-1.jpg", "", "96px" %}
+                {% image "teacher-2.jpg", "", "96px" %}
+            </span>
+            <span class="tribute-band-text">
+                <span class="tribute-band-eyebrow">In tribute</span>
+                <span class="tribute-band-title">Mr. Palashikar, his teacher at Sir JJ School of Art</span>
+                <span class="tribute-band-link">See the portraits &rarr;</span>
+            </span>
+        </a>
+
         {%- for g in galleryGroups.groups %}
         {%- set items = all | inGroup(g.id) %}
         {%- if items | length %}
