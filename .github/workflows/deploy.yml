@@ -27,12 +27,13 @@ jobs:
 
       - run: npm ci
 
-      # Reuse resized images between runs (keyed on the source images)
+      # Reuse resized images between runs (keyed on the source images).
+      # Raise the version to drop old files, e.g. v2 dropped those without copyright details
       - uses: actions/cache@v4
         with:
           path: _site/img
-          key: img-${{ hashFiles('src/images/**', 'eleventy.config.js') }}
-          restore-keys: img-
+          key: img-v2-${{ hashFiles('src/images/**', 'eleventy.config.js') }}
+          restore-keys: img-v2-
 
       - run: npm run build
 

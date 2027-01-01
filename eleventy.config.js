@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import Image, { generateHTML } from "@11ty/eleventy-img";
 
 const IMAGE_OPTIONS = {
@@ -7,6 +8,37 @@ const IMAGE_OPTIONS = {
     urlPath: "/img/",
 };
 
+// Artist and copyright details written into every painting's image files (EXIF; plain ASCII only).
+// Other photos (certificates, exhibitions, places) are not paintings, so they are left untagged.
+const ARTIST = "Chandrakant R Raut";
+const PAINTINGS_OUTSIDE_GALLERY = ["teacher-1.jpg", "teacher-2.jpg"];
+
+function copyrightExif(filename) {
+    const { artworks } = JSON.parse(readFileSync("src/_data/artworks.json", "utf8"));
+    const artwork = artworks.find((a) => a.filename === filename);
+    if (!artwork && !PAINTINGS_OUTSIDE_GALLERY.includes(filename)) return null;
+
+    // Inspired Works always credit the original artist and work
+    const credit = artwork?.category === "masters" && artwork.story
+        ? ` ${[artwork.story.name, artwork.story.subtitle].filter(Boolean).join(", ")}.`
+        : "";
+    return {
+        Artist: ARTIST,
+        Copyright: `Copyright (c) ${ARTIST}. All rights reserved.${credit} www.crrarts.com`,
+    };
+}
+
+function imageOptions(filename) {
+    const exif = copyrightExif(filename);
+    if (!exif) return IMAGE_OPTIONS;
+    return {
+        ...IMAGE_OPTIONS,
+        // Part of the output filename's hash, so changed details produce new files
+        manualCacheKey: JSON.stringify(exif),
+        transform: (sharp) => sharp.withExif({ IFD0: exif }),
+    };
+}
+
 // Show title / medium / year in the lightbox caption (titles are always used as alt text)
 const SHOW_CAPTIONS = false;
 
@@ -15,13 +47,13 @@ const escapeAttr = (value = "") =>
 
 // Responsive <picture> for any image in src/images
 async function image(filename, alt, sizes = "100vw", extraAttrs = {}) {
-    const metadata = await Image(`src/images/${filename}`, IMAGE_OPTIONS);
+    const metadata = await Image(`src/images/${filename}`, imageOptions(filename));
     return generateHTML(metadata, { alt, sizes, loading: "lazy", decoding: "async", ...extraAttrs });
 }
 
 // Gallery tile for one entry in _data/artworks.json: a button that opens the full-screen viewer
 async function artworkTile(artwork) {
-    const metadata = await Image(`src/images/${artwork.filename}`, IMAGE_OPTIONS);
+    const metadata = await Image(`src/images/${artwork.filename}`, imageOptions(artwork.filename));
     const full = metadata.webp[metadata.webp.length - 1].url;
     const alt = artwork.title || "Painting by Chandrakant R Raut";
     const title = SHOW_CAPTIONS ? artwork.title || "" : "";

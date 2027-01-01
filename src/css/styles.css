@@ -150,6 +150,17 @@ img {
     display: block;
 }
 
+/* No long-press save menu, selecting or dragging on images (see initImageProtection in main.js) */
+img,
+picture,
+.tile,
+.hero-slide {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
 a {
     color: var(--color-text);
     text-decoration: none;
