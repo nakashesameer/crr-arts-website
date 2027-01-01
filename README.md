@@ -83,6 +83,15 @@ firestore.rules            # Firestore security rules (source of truth)
 
 To use an image elsewhere on a page: `{% image "file.jpg", "Alt text", "sizes" %}`.
 
+## Image protection
+
+- The build writes the artist's name and copyright into every painting's image files
+  (`copyrightExif` in `eleventy.config.js`). A painting used on a page but not listed in
+  `artworks.json` must be added to `PAINTINGS_OUTSIDE_GALLERY` there.
+- Right-click, drag and long-press saving are blocked on images (`initImageProtection` in
+  `main.js`, plus `styles.css`). This only deters casual saving: direct image links,
+  screenshots and the originals in this public repo are not protected.
+
 ## Making changes
 
 `main` is what's live. Every change goes through a pull request:

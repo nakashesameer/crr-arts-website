@@ -15,6 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mobile Navigation
     initMobileNav();
 
+    // Discourage casual saving of the paintings
+    initImageProtection();
+
     // Gallery: collection rows + full-screen viewer (only on the gallery page)
     // Tiles are generated at build time from src/_data/artworks.json
     if (document.querySelector('.collection')) {
@@ -71,6 +74,20 @@ function initMobileNav() {
             navToggle.classList.remove('active');
             navLinks.classList.remove('active');
             document.body.style.overflow = '';
+        });
+    });
+}
+
+/**
+ * Block the right-click / long-press menu and dragging on images (every page).
+ * The iPhone long-press menu is turned off in styles.css. This only deters casual
+ * saving. Menus on text and links keep working.
+ */
+function initImageProtection() {
+    const PROTECTED = 'img, picture, .tile, .hero-slide';
+    ['contextmenu', 'dragstart'].forEach(type => {
+        document.addEventListener(type, (e) => {
+            if (e.target instanceof Element && e.target.closest(PROTECTED)) e.preventDefault();
         });
     });
 }
